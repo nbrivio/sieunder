@@ -102,9 +102,10 @@ for (const seite of seiten) {
 }
 
 // Menü: öffnet über das Wort im Kopf, besteht die Prüfung, läuft nicht über und schliesst mit Escape.
-for (const [name, width, height] of [breiten[0], breiten[3]]) {
-  const ort = `Menü (${name})`;
-  const kontext = await browser.newContext({ viewport: { width, height } });
+// Einmal mit Bewegung auf Handy und Laptop, einmal mit reduzierter Bewegung.
+for (const [name, width, height, bewegung] of [[...breiten[0], 'no-preference'], [...breiten[3], 'no-preference'], [...breiten[1], 'reduce']]) {
+  const ort = `Menü (${name}${bewegung === 'reduce' ? ', ohne Bewegung' : ''})`;
+  const kontext = await browser.newContext({ viewport: { width, height }, reducedMotion: bewegung });
   const fenster = await kontext.newPage();
   fenster.on('console', (meldung) => meldung.type() === 'error' && b.melde(ort, `Konsole: ${meldung.text()}`));
   fenster.on('pageerror', (fehler) => b.melde(ort, `Skriptfehler: ${fehler.message}`));
@@ -114,13 +115,17 @@ for (const [name, width, height] of [breiten[0], breiten[3]]) {
   if ((await dialog.count()) !== 1) {
     b.melde(ort, 'das Menü öffnet sich nicht');
   } else {
-    await fenster.waitForTimeout(600);
+    // Warten, bis Karte, Namen und Angaben angekommen sind.
+    await fenster.waitForTimeout(1200);
     const breiter = await dialog.evaluate((e) => e.scrollWidth - e.clientWidth);
     if (breiter > 0) b.melde(ort, `Menü läuft um ${breiter} Pixel über`);
     const { violations } = await new AxeBuilder({ page: fenster }).include('dialog').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     for (const v of violations) b.melde(ort, `${v.id}: ${v.help} (${v.nodes.length}x, ${v.nodes[0].target.join(' ')})`);
+    // Die Seite wächst beim Schliessen zurück. Danach muss das Menü zu sein und der Fokus wieder auf «Menü» stehen.
     await fenster.keyboard.press('Escape');
-    if ((await fenster.locator('dialog[open]').count()) !== 0) b.melde(ort, 'Escape schliesst das Menü nicht');
+    const zu = await fenster.waitForFunction(() => !document.querySelector('dialog[open]'), null, { timeout: 2000 }).then(() => true, () => false);
+    if (!zu) b.melde(ort, 'Escape schliesst das Menü nicht');
+    else if (!(await fenster.evaluate(() => document.activeElement?.matches('[data-menue-auf]')))) b.melde(ort, 'nach dem Schliessen steht der Fokus nicht auf «Menü»');
   }
   await kontext.close();
 }

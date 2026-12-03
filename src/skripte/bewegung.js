@@ -33,20 +33,8 @@ for (const status of document.querySelectorAll('[data-zeiten]')) {
   setInterval(setzen, 60000);
 }
 
-// Kopf und Menü. Mit Skript ersetzt das Wort «Menü» die Zeile der Seiten.
+// Das Menü steht in menue.js. Mit Skript ersetzt dort das Wort «Menü» die Zeile der Seiten.
 const wurzel = document.documentElement;
-wurzel.classList.add('js');
-const menue = document.querySelector('[data-menue]');
-const auf = document.querySelector('[data-menue-auf]');
-if (menue && auf && typeof menue.showModal === 'function') {
-  auf.hidden = false;
-  auf.addEventListener('click', () => menue.showModal());
-  menue.querySelector('[data-menue-zu]').addEventListener('click', () => menue.close());
-  // Ein Ziel auf derselben Seite lädt nicht neu, darum schliesst jeder Verweis das Menü selbst.
-  for (const ziel of menue.querySelectorAll('[data-menue-ziel]')) ziel.addEventListener('click', () => menue.close());
-} else {
-  wurzel.classList.remove('js');
-}
 
 // Der Kopf weicht beim Hinunterscrollen und kommt beim Hochscrollen zurück. Ganz oben liegt er ohne Grund über dem Bild.
 let zuletzt = scrollY;

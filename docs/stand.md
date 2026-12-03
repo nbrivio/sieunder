@@ -29,4 +29,6 @@ Stand: 20. Nov. 26
 | Gestaltung der Startseite | `src/stile/seite.css`, `src/pages/index.astro` |
 | Scrollbewegung und Live-Status | `src/skripte/bewegung.js` |
 | Entscheide und offene Punkte | `docs/entscheide.md`, `docs/offene-entscheide.md` |
+| Auffindbarkeit (Suche, KI-Suche, Profile) | `docs/seo-geo.md` |
+| Menü | `src/components/Menue.astro`, `src/stile/kopf.css`, `src/skripte/menue.js` |
 | Rohbilder und Briefing (nicht im Repo) | lokal im Projektordner, `Bilder/` |

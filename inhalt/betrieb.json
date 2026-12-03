@@ -5,17 +5,62 @@
   "plz": "8580",
   "ort": "Amriswil",
   "land": "CH",
+  "geo": {
+    "breite": 47.5463,
+    "laenge": 9.3005,
+    "hinweis": "Aus dem Lageplan (OpenStreetMap) abgeleitet. Vor dem Livegang mit dem Pin im Google-Unternehmensprofil abgleichen."
+  },
   "email": "info@sieunder-dessous.ch",
   "telefon": "+41 71 410 22 87",
   "instagram": "https://www.instagram.com/sie_und_er_dessous/",
   "facebook": "https://www.facebook.com/sieunderdessous/",
+  "team": [
+    {
+      "name": "Sandra Brivio",
+      "rolle": "Inhaberin"
+    },
+    {
+      "name": "Denise Stoffner"
+    }
+  ],
   "zeiten": [
-    { "tage": "Montag", "wochentage": ["Monday"], "offen": [] },
+    {
+      "tage": "Montag",
+      "wochentage": [
+        "Monday"
+      ],
+      "offen": []
+    },
     {
       "tage": "Dienstag bis Freitag",
-      "wochentage": ["Tuesday", "Wednesday", "Thursday", "Friday"],
-      "offen": [["09:00", "11:30"], ["13:30", "18:00"]]
+      "wochentage": [
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "offen": [
+        [
+          "09:00",
+          "11:30"
+        ],
+        [
+          "13:30",
+          "18:00"
+        ]
+      ]
     },
-    { "tage": "Samstag", "wochentage": ["Saturday"], "offen": [["09:00", "14:00"]] }
+    {
+      "tage": "Samstag",
+      "wochentage": [
+        "Saturday"
+      ],
+      "offen": [
+        [
+          "09:00",
+          "14:00"
+        ]
+      ]
+    }
   ]
 }

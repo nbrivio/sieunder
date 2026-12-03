@@ -3,15 +3,19 @@ import '../stile/tokens.css';
 import '../stile/grund.css';
 import '../stile/kopf.css';
 import Kopf from '../components/Kopf.astro';
+import Menue from '../components/Menue.astro';
 import Hinweisband from '../components/Hinweisband.astro';
 import schriftTitel from '../assets/schriften/newsreader-latin-wght-normal.woff2?url';
 import schriftText from '../assets/schriften/schibsted-grotesk-latin-wght-normal.woff2?url';
 import Fuss from '../components/Fuss.astro';
 import { betrieb, zeitenDaten } from '../inhalt/betrieb.js';
+import { marken } from '../inhalt/marken.js';
 import { istLive } from '../inhalt/stufe.js';
 import { pfad } from '../inhalt/pfad.js';
 
-const { titel, beschreibung, start = false, intern = false, daten = [], pfad: brotkrumen = [] } = Astro.props;
+// «art» ist der Seitentyp für die strukturierten Daten, etwa AboutPage oder CollectionPage.
+// «thema» ist die Kennung dessen, wovon die Seite handelt (Standard: der Laden).
+const { titel, beschreibung, start = false, intern = false, daten = [], art = 'WebPage', thema = 'betrieb', pfad: brotkrumen = [] } = Astro.props;
 
 if (beschreibung.length > 160) {
   throw new Error(`Beschreibung zu lang (${beschreibung.length} Zeichen): ${Astro.url.pathname}`);
@@ -28,25 +32,65 @@ const graph = {
   '@context': 'https://schema.org',
   '@graph': [
     {
+      // Der Laden als Ganzes. Alles hier steht auch sichtbar auf der Seite oder im Impressum,
+      // damit Suchmaschinen und Assistenten dieselben Angaben finden wie Menschen.
       '@type': 'ClothingStore',
       '@id': `${anfang}#betrieb`,
-      description: 'Fachgeschäft für Dessous, Wäsche, Nachtwäsche und Bademode für Frauen und Männer, mit persönlicher Beratung.',
-      image: vorschau,
-      currenciesAccepted: 'CHF',
       name: betrieb.name,
       legalName: betrieb.firma,
+      description:
+        'Fachgeschäft für Dessous, Wäsche, Nachtwäsche, Bademode und Homewear für Frauen und Männer in Amriswil, mit persönlicher Beratung und einfühlsamer Beratung für Brustprothesen. Kein Onlineshop.',
+      slogan: 'Wohlfühlen beginnt innen',
       url: anfang,
+      image: vorschau,
+      logo: { '@type': 'ImageObject', url: new URL(pfad('/logo.png'), Astro.site).href, width: 600, height: 243 },
       email: betrieb.email,
       telephone: betrieb.telefon.replaceAll(' ', ''),
+      currenciesAccepted: 'CHF',
       address: {
         '@type': 'PostalAddress',
         streetAddress: betrieb.strasse,
         postalCode: betrieb.plz,
         addressLocality: betrieb.ort,
+        addressRegion: 'TG',
         addressCountry: betrieb.land,
       },
+      geo: { '@type': 'GeoCoordinates', latitude: betrieb.geo.breite, longitude: betrieb.geo.laenge },
+      hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${betrieb.name}, ${betrieb.strasse}, ${betrieb.plz} ${betrieb.ort}`)}`,
       openingHoursSpecification: zeitenDaten,
       sameAs: [betrieb.instagram, betrieb.facebook],
+      brand: marken.map((m) => ({ '@type': 'Brand', name: m.name })),
+      knowsAbout: ['Dessous', 'BH-Beratung', 'Passform', 'Wäsche für Frauen und Männer', 'Nachtwäsche', 'Bademode', 'Brustprothesen', 'Wäsche nach Brustoperation'],
+      employee: betrieb.team.map((p) => ({ '@type': 'Person', name: p.name, ...(p.rolle && { jobTitle: p.rolle }) })),
+      makesOffer: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            '@id': `${anfang}#beratung`,
+            name: 'Persönliche Beratung für Dessous und Wäsche',
+            description: 'Beratung im Laden zu Passform, Grösse und Marke, für Frauen und Männer.',
+            url: new URL(pfad('/#beratung'), Astro.site).href,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: { '@id': `${anfang}#brustprothesen` },
+        },
+      ],
+    },
+    {
+      // Eigenes Angebot, auf jeder Seite dieselbe Kennung. Die Angaben stammen aus den abgenommenen Texten.
+      '@type': 'Service',
+      '@id': `${anfang}#brustprothesen`,
+      name: 'Beratung für Brustprothesen',
+      serviceType: 'Beratung nach einer Brustoperation',
+      description:
+        'Einfühlsame Beratung nach einer Brustoperation: Brustprothesen, passende BHs, Dessous und Bademode von Anita. Einzeltermine am Montag, wenn der Laden geschlossen ist, nach Voranmeldung am Telefon oder per Mail. Sandra Brivio, Inhaberin, ist dafür eigens ausgebildet.',
+      url: new URL(pfad('/beratung/brustprothesen/'), Astro.site).href,
+      brand: { '@type': 'Brand', name: 'Anita' },
+      provider: { '@id': `${anfang}#betrieb` },
+      areaServed: { '@type': 'City', name: betrieb.ort },
     },
     {
       '@type': 'WebSite',
@@ -57,14 +101,14 @@ const graph = {
       publisher: { '@id': `${anfang}#betrieb` },
     },
     {
-      '@type': 'WebPage',
+      '@type': art,
       '@id': `${adresse}#seite`,
       url: adresse,
       name: seitentitel,
       description: beschreibung,
       inLanguage: 'de-CH',
       isPartOf: { '@id': `${anfang}#website` },
-      about: { '@id': `${anfang}#betrieb` },
+      about: { '@id': `${anfang}#${thema}` },
       ...(brotkrumen.length > 0 && { breadcrumb: { '@id': `${adresse}#pfad` } }),
     },
     ...(brotkrumen.length > 0
@@ -118,16 +162,21 @@ const graph = {
     <script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />
   </head>
   <body>
-    <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
-    <Hinweisband />
-    <Kopf aufBild={start} />
-    <main id="inhalt">
-      <slot />
-    </main>
-    <Fuss />
+    {/* Die ganze Seite in einer Hülle: Öffnet das Menü, schrumpft sie zur Karte. */}
+    <div class="seite" data-seite>
+      <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+      <Hinweisband />
+      <Kopf aufBild={start} />
+      <main id="inhalt">
+        <slot />
+      </main>
+      <Fuss />
+    </div>
+    <Menue />
   </body>
 </html>
 
 <script>
   import '../skripte/bewegung.js';
+  import '../skripte/menue.js';
 </script>

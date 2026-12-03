@@ -1,0 +1,73 @@
+---
+// Das Menü: Die Seite selbst schrumpft zur Karte und gleitet zur Seite, darunter liegt das Menü auf Espresso.
+// Beim Überfahren eines Namens blendet die Karte auf das Bild des Ziels über, bei der Wahl wächst sie zur ganzen Fläche.
+// Die Bilder liegen in einer Vorlage und laden erst, wenn das Menü zum ersten Mal aufgeht.
+// Ohne Skript bleibt das Menü zu, im Kopf steht dann die einfache Zeile der Seiten.
+import { getImage } from 'astro:assets';
+import Handschrift from './Handschrift.astro';
+import { betrieb, route, telefonZiel, telefonAnzeige, zeitenMinuten } from '../inhalt/betrieb.js';
+import { pfad } from '../inhalt/pfad.js';
+import { seiten } from '../inhalt/navigation.js';
+
+const dateien = import.meta.glob('../assets/bilder/*.jpg', { eager: true });
+const hier = Astro.url.pathname;
+
+const eintraege = await Promise.all(
+  seiten.map(async (seite) => {
+    const aktuell = !seite.ziel.includes('#') && hier === seite.ziel;
+    if (seite.lageplan) {
+      return { ...seite, aktuell, bild: { src: pfad('/lageplan-ausschnitt.svg'), breite: 1280, hoehe: 1280 } };
+    }
+    const datei = Object.entries(dateien).find(([name]) => name.endsWith(`/${seite.bild}`));
+    if (!datei) throw new Error(`Menübild fehlt: src/assets/bilder/${seite.bild}`);
+    const b = await getImage({ src: datei[1].default, widths: [480, 800, 1200], quality: 70 });
+    return { ...seite, aktuell, bild: { src: b.src, srcset: b.srcSet.attribute, breite: b.attributes.width, hoehe: b.attributes.height } };
+  }),
+);
+---
+
+<dialog class="menue" data-menue aria-label="Menü">
+  <div class="m-oben">
+    <span class="logo" role="img" aria-label={betrieb.name}></span>
+    <button class="k-menue" type="button" data-menue-zu>Schliessen</button>
+  </div>
+  <nav class="m-seiten" aria-label="Seiten">
+    <ul>
+      {
+        eintraege.map((seite) => (
+          <li class:list={{ unter: seite.unter }}>
+            <a href={seite.ziel} data-menue-ziel={seite.name} aria-current={seite.aktuell ? 'page' : undefined}>
+              <span>{seite.name}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <div class="m-unten">
+    <div class="m-angaben">
+      <p class="etikett status" data-zeiten={JSON.stringify(zeitenMinuten)}><i aria-hidden="true"></i><span>Dienstag bis Samstag für dich da</span></p>
+      <address>{betrieb.strasse}, {betrieb.plz} {betrieb.ort}</address>
+      <p class="m-wege">
+        <a href={telefonZiel}>{telefonAnzeige}</a>
+        <a href={`mailto:${betrieb.email}`}>{betrieb.email}</a>
+        <a href={route} rel="noopener">Route planen</a>
+      </p>
+      <p class="m-wege">
+        <a href={betrieb.instagram} rel="noopener">Instagram</a>
+        <a href={betrieb.facebook} rel="noopener">Facebook</a>
+      </p>
+    </div>
+    <Handschrift />
+  </div>
+</dialog>
+
+{/* Stoffschichten, Schatten und Karte liegen ausserhalb des Menüs, damit die Seite zwischen ihnen Platz hat. */}
+<div class="m-schichten" aria-hidden="true"><i></i><i></i></div>
+<div class="m-schatten" aria-hidden="true"></div>
+<div class="m-karte" data-menue-karte aria-hidden="true">
+  <span class="m-etikett" data-etikett></span>
+  <template data-karte-bilder>
+    {eintraege.map((seite) => <img src={seite.bild.src} srcset={seite.bild.srcset} sizes={seite.bild.srcset ? '(min-width: 900px) 70vw, 100vw' : undefined} width={seite.bild.breite} height={seite.bild.hoehe} alt="" decoding="async" data-fuer={seite.name} />)}
+  </template>
+</div>

@@ -12,10 +12,14 @@ const schema = z.object({
   plz: z.string().regex(/^\d{4}$/),
   ort: z.string().min(1),
   land: z.string().length(2),
+  // Lage des Ladens für Karten und Suchmaschinen.
+  geo: z.object({ breite: z.number().min(45.8).max(47.9), laenge: z.number().min(5.9).max(10.5), hinweis: z.string().optional() }),
   email: z.email(),
   telefon: z.string().regex(/^\+41 \d{2} \d{3} \d{2} \d{2}$/),
   instagram: z.url(),
   facebook: z.url(),
+  // Wer im Laden berät. Steht so in den strukturierten Daten.
+  team: z.array(z.object({ name: z.string().min(1), rolle: z.string().min(1).optional() })).min(1),
   zeiten: z
     .array(
       z.object({

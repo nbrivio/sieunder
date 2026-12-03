@@ -13,7 +13,7 @@ import laden2 from '../assets/bilder/laden-2.jpg';
 const s = seiten.ueber;
 ---
 
-<Seite titel={s.seitentitel} beschreibung={s.beschreibung} pfad={[['Über uns', '/ueber-uns/']]}>
+<Seite art="AboutPage" titel={s.seitentitel} beschreibung={s.beschreibung} pfad={[['Über uns', '/ueber-uns/']]}>
   <Unterkopf titel={s.titel} lead={start.menschen.text} bild={laden1} alt="Blick durch den Laden: Präsentationstisch mit Dessous, Kommoden und Wäsche an den Wänden" />
   <section class="u-teil leinen" aria-labelledby="t-wir">
     <h2 id="t-wir" class="gross"><Betont text={start.menschen.namen} /></h2>

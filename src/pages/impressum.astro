@@ -8,7 +8,7 @@ const s = seiten.impressum;
 const name = { impressum: 'Impressum', datenschutz: 'Datenschutz' }['impressum'];
 ---
 
-<Seite titel={s.seitentitel} beschreibung={s.beschreibung} pfad={[[name, '/impressum/']]}>
+<Seite art="AboutPage" titel={s.seitentitel} beschreibung={s.beschreibung} pfad={[[name, '/impressum/']]}>
   <header class="u-kopf">
     <h1 class="gross">{s.titel}</h1>
     {s.stand && <p class="lead">Stand {s.stand}</p>}
