@@ -67,3 +67,22 @@ Reihenfolge so belassen: Die Einträge ausserhalb der Seite wirken stärker als 
 - **Gründungsjahr.** Die Seite sagt «seit 20 Jahren». Mit dem genauen Jahr kommt es auch in die strukturierten Daten.
 
 Quellen: Google Search Central, «Optimizing your website for generative AI features on Google Search» (15. Mai 26) und «FAQ structured data» (Hinweis vom 7. Mai 26).
+
+## Umzug Schritt für Schritt
+
+Squarespace erst kündigen, wenn die neue Seite unter www.sieunder-dessous.ch läuft. Vorher abgeschaltet, ist die Adresse leer.
+
+Geprüft am 4. Dez. 26: Die Sitemap von Squarespace führt fünf Adressen (`/home`, `/marken`, `/geschaeft`, `/brustprothesen1`, `/datenschutz`), Google hat fünf im Index (`/`, `/marken`, `/geschaeft`, `/brustprothesen1`, `/datenschutz`). Alle kommen an: drei als Seite unter derselben Adresse, die übrigen als Weiterleitung (`/home` und `/cart` auf die Startseite, `/geschaeft` auf `/ueber-uns/`, `/brustprothesen1` auf `/beratung/brustprothesen/`). GitHub Pages kann keine 301 senden; die Weiterleitungen sind Seiten mit sofortiger Weiterleitung und Canonical aufs Ziel, was Google wie eine dauerhafte Weiterleitung behandelt. Ein Probelauf in der Stufe `live` besteht Umstellung und Gate, sobald die Rechtstexte freigegeben sind.
+
+1. **Vorher sichern:** Zugriffszahlen aus Squarespace exportieren, Bilder in Originalgrösse herunterladen.
+2. **Rechtstexte freigeben:** Impressum und Datenschutz gegenlesen lassen, in `inhalt/seiten.json` `"freigegeben": true` setzen. Ohne das baut die Stufe `live` nicht.
+3. **Variablen setzen** (Settings, Variables, Actions): `SITE_ADRESSE` `https://www.sieunder-dessous.ch`, `SITE_PFAD` `/`, `SITE_STUFE` `live`. Bau abwarten, er muss grün sein.
+4. **Eigene Domain** in Settings, Pages: `www.sieunder-dessous.ch` eintragen.
+5. **DNS bei Hostpoint** (nur diese Einträge ändern, **MX und alles fürs Postfach unverändert lassen**):
+   - `www` als CNAME auf `nbrivio.github.io`
+   - `sieunder-dessous.ch` (ohne www) als A auf `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, dazu AAAA auf `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`. GitHub leitet die Adresse ohne www dann auf www um.
+   - Alte Einträge, die auf Squarespace zeigen, entfernen.
+6. **HTTPS erzwingen** in Settings, Pages, sobald GitHub das Zertifikat ausgestellt hat (Minuten bis wenige Stunden).
+7. **Prüfen:** `https://www.sieunder-dessous.ch/geschaeft`, `/brustprothesen1`, `/home`, `/cart`, `http://sieunder-dessous.ch` aufrufen, alle müssen auf der neuen Seite landen. Mail an info@ senden und empfangen.
+8. **Search Console:** Domain-Property über DNS, Sitemap `https://www.sieunder-dessous.ch/sitemap-index.xml` einreichen, die vier alten Adressen mit «URL prüfen» anstossen. Bing Webmaster Tools aus der Search Console übernehmen.
+9. **Erst jetzt Squarespace kündigen.** Die Weiterleitungen bleiben mindestens ein Jahr bestehen.
