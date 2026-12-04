@@ -38,6 +38,7 @@ const graph = {
       '@id': `${anfang}#betrieb`,
       name: betrieb.name,
       legalName: betrieb.firma,
+      alternateName: betrieb.weitereNamen,
       description:
         'Fachgeschäft für Dessous, Wäsche, Nachtwäsche, Bademode und Homewear für Frauen und Männer in Amriswil, mit persönlicher Beratung und einfühlsamer Beratung für Brustprothesen. Kein Onlineshop.',
       slogan: 'Wohlfühlen beginnt innen',
@@ -56,7 +57,7 @@ const graph = {
         addressCountry: betrieb.land,
       },
       geo: { '@type': 'GeoCoordinates', latitude: betrieb.geo.breite, longitude: betrieb.geo.laenge },
-      hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${betrieb.name}, ${betrieb.strasse}, ${betrieb.plz} ${betrieb.ort}`)}`,
+      hasMap: betrieb.googleKarte,
       openingHoursSpecification: zeitenDaten,
       sameAs: [betrieb.instagram, betrieb.facebook],
       brand: marken.map((m) => ({ '@type': 'Brand', name: m.name })),

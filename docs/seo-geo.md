@@ -22,7 +22,23 @@ Stand: 3. Dez. 26
 | Logo | `public/logo.png`, 600 Pixel breit, für Suchmaschinen und Profile |
 | Unverändert gut | Ein `h1` je Seite, Überschriften lückenlos, Alt-Texte, Beschreibungen unter 160 Zeichen, Sitemap mit echtem Änderungsdatum, kanonische Adressen, alles als fertiges HTML ohne Skript lesbar |
 
-Die Koordinaten (47.5463, 9.3005) sind aus dem Lageplan abgeleitet und auf rund 20 Meter genau. Vor dem Livegang mit dem Pin im Google-Unternehmensprofil abgleichen und in `inhalt/betrieb.json` nachtragen.
+Koordinaten, Kartenverweis und Öffnungszeiten stammen seit 4. Dez. 26 aus dem Google-Unternehmensprofil (Pin 47.546287, 9.3005476; Sonntag geschlossen). Die Schreibweisen aus Profil und Facebook stehen als weitere Namen in den strukturierten Daten, damit Suchmaschinen alles demselben Laden zuordnen.
+
+## Abgleich mit dem Google-Unternehmensprofil (4. Dez. 26)
+
+| Angabe | Profil | Website | Stand |
+| --- | --- | --- | --- |
+| Name | Sie & Er – Dessous und Mehr | Sie&Er Dessous | **abweichend**, siehe unten |
+| Kategorie | Dessousgeschäft | ClothingStore | passt |
+| Adresse | Bahnhofstrasse 6, 8580 Amriswil | gleich | passt |
+| Telefon | 071 410 22 87 | +41 71 410 22 87 | passt |
+| Öffnungszeiten | Di bis Fr 9.00 bis 11.30 und 13.30 bis 18.00, Sa 9.00 bis 14.00, So und Mo geschlossen | gleich | passt |
+| Website | sieunder-dessous.ch | gleich | passt |
+| Bewertungen | 4,7 aus 13 | keine Angabe (bewusst: eigene Sterne auf der eigenen Seite zeigt Google nicht) | |
+
+**Name angleichen.** Im Profil heisst der Laden «Sie & Er – Dessous und Mehr», auf der Website, bei local.ch, search.ch und den Herstellern «Sie&Er Dessous» oder «Sie&Er Dessous GmbH», auf Facebook «Sie&Er - Dessous». Google verlangt im Profil den Namen, der auch am Laden steht; ein Zusatz wie «und Mehr» gilt leicht als Füllwort. Empfehlung: Profilname «Sie&Er Dessous». Den Satz «Dessous und mehr» in die Beschreibung des Profils nehmen.
+
+**Im Profil ergänzen.** Leistung «Beratung für Brustprothesen» mit dem Satz von der Seite, Feiertagszeiten für Weihnachten und Neujahr, Aussenfoto vom Eingang (Google fragt danach), regelmässig Beiträge, Link für Bewertungen an Stammkundinnen geben.
 
 ## Was nur Sandra, Denise oder Nicolas tun können
 
@@ -40,7 +56,7 @@ Reihenfolge so belassen: Die Einträge ausserhalb der Seite wirken stärker als 
    - Unter «Einstellungen» prüfen, dass die Seite für die generativen KI-Funktionen zugelassen ist.
 3. **Bing Webmaster Tools** (bing.com/webmasters): Die Search Console lässt sich mit einem Klick übernehmen. Davon profitieren die Assistenten, die auf Bing aufbauen.
 4. **Apple Business Connect** (businessconnect.apple.com): Eintrag für Apple Karten und Siri, gleiche Angaben.
-5. **local.ch und search.ch**: Eintrag prüfen oder anlegen. Bei einer Suche nach Dessous in Amriswil taucht der Laden dort heute nicht auf. Diese Verzeichnisse nutzen Assistenten in der Schweiz als Quelle.
+5. **local.ch und search.ch**: Beide führen den Laden als «Sie&Er Dessous GmbH». Prüfen, ob Öffnungszeiten (Sonntag und Montag geschlossen, Mittagspause) und Website stimmen. Diese Verzeichnisse nutzen Assistenten in der Schweiz als Quelle.
 6. **Instagram und Facebook**: Adresse, Öffnungszeiten und Website im Profil gleich lauten lassen.
 
 ## Offen auf der Seite

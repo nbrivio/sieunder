@@ -1,19 +1,24 @@
 {
   "name": "Sie&Er Dessous",
   "firma": "Sie&Er Dessous GmbH",
+  "weitereNamen": [
+    "Sie & Er – Dessous und Mehr",
+    "Sie&Er - Dessous"
+  ],
   "strasse": "Bahnhofstrasse 6",
   "plz": "8580",
   "ort": "Amriswil",
   "land": "CH",
   "geo": {
-    "breite": 47.5463,
-    "laenge": 9.3005,
-    "hinweis": "Aus dem Lageplan (OpenStreetMap) abgeleitet. Vor dem Livegang mit dem Pin im Google-Unternehmensprofil abgleichen."
+    "breite": 47.546287,
+    "laenge": 9.3005476,
+    "hinweis": "Pin aus dem Google-Unternehmensprofil, Stand 4. Dez. 26."
   },
   "email": "info@sieunder-dessous.ch",
   "telefon": "+41 71 410 22 87",
   "instagram": "https://www.instagram.com/sie_und_er_dessous/",
   "facebook": "https://www.facebook.com/sieunderdessous/",
+  "googleKarte": "https://maps.google.com/?cid=6852606503632838499",
   "team": [
     {
       "name": "Sandra Brivio",
@@ -61,6 +66,13 @@
           "14:00"
         ]
       ]
+    },
+    {
+      "tage": "Sonntag",
+      "wochentage": [
+        "Sunday"
+      ],
+      "offen": []
     }
   ]
 }
