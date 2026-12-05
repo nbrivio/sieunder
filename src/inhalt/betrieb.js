@@ -1,8 +1,10 @@
 import { z } from 'astro/zod';
 import roh from '../../inhalt/betrieb.json';
+import { heute, datumLesbar } from './datum.js';
 
 const uhr = z.string().regex(/^\d{2}:\d{2}$/, 'Uhrzeit als HH:MM');
 const wochentag = z.enum(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']);
+const tag = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Datum als JJJJ-MM-TT');
 
 // Eine Quelle für Name, Ort, Kontakt und Öffnungszeiten: Seite, Fuss und strukturierte Daten lesen hier.
 const schema = z.object({
@@ -34,6 +36,8 @@ const schema = z.object({
       }),
     )
     .min(1),
+  // Ferien und andere Tage, an denen der Laden ganz zu bleibt. «von» und «bis» zählen beide mit.
+  ferien: z.array(z.object({ von: tag, bis: tag }).refine((f) => f.von <= f.bis, '«von» liegt nach «bis».')).default([]),
 });
 
 export const betrieb = schema.parse(roh);
@@ -62,9 +66,21 @@ const index = { Sunday: 0, Monday: 1, Tuesday: 2, Wednesday: 3, Thursday: 4, Fri
 const minuten = (zeit) => Number(zeit.slice(0, 2)) * 60 + Number(zeit.slice(3));
 
 /** Öffnungszeiten je Wochentag in Minuten seit Mitternacht, für die Anzeige «Jetzt geöffnet» im Browser. */
-export const zeitenMinuten = Object.fromEntries(
+const wochenMinuten = Object.fromEntries(
   betrieb.zeiten.flatMap(({ wochentage, offen }) => (offen.length ? wochentage.map((tag) => [index[tag], offen.map(([von, bis]) => [minuten(von), minuten(bis)])]) : [])),
 );
+
+/** Ferien, die noch laufen oder bevorstehen. Der tägliche Neubau räumt vergangene weg. */
+export const ferien = betrieb.ferien.filter((f) => f.bis >= heute());
+
+/** Dasselbe samt Ferien: An diesen Tagen meldet die Anzeige nie «geöffnet» und nennt den nächsten offenen Tag. */
+export const zeitenMinuten = { ...wochenMinuten, ferien: ferien.map(({ von, bis }) => [von, bis]) };
+
+/** Ferien für die strukturierten Daten. Gleiche Uhrzeit für «opens» und «closes» heisst ganztags geschlossen. */
+export const ferienDaten = ferien.map(({ von, bis }) => ({ '@type': 'OpeningHoursSpecification', validFrom: von, validThrough: bis, opens: '00:00', closes: '00:00' }));
+
+/** Ferien als Sätze für die Anzeige. */
+export const ferienZeilen = ferien.map(({ von, bis }) => (von === bis ? `Geschlossen am ${datumLesbar(von)}` : `Geschlossen vom ${datumLesbar(von)} bis und mit ${datumLesbar(bis)}`));
 
 /** Routenplanung zum Laden. Der Verweis öffnet Google Maps, eingebettet wird nichts. */
 export const route = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${betrieb.name}, ${betrieb.strasse}, ${betrieb.plz} ${betrieb.ort}`)}`;

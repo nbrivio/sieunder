@@ -8,7 +8,7 @@ import Hinweisband from '../components/Hinweisband.astro';
 import schriftTitel from '../assets/schriften/newsreader-latin-wght-normal.woff2?url';
 import schriftText from '../assets/schriften/schibsted-grotesk-latin-wght-normal.woff2?url';
 import Fuss from '../components/Fuss.astro';
-import { betrieb, zeitenDaten } from '../inhalt/betrieb.js';
+import { betrieb, zeitenDaten, ferienDaten } from '../inhalt/betrieb.js';
 import { marken } from '../inhalt/marken.js';
 import { istLive } from '../inhalt/stufe.js';
 import { pfad } from '../inhalt/pfad.js';
@@ -59,6 +59,7 @@ const graph = {
       geo: { '@type': 'GeoCoordinates', latitude: betrieb.geo.breite, longitude: betrieb.geo.laenge },
       hasMap: betrieb.googleKarte,
       openingHoursSpecification: zeitenDaten,
+      ...(ferienDaten.length && { specialOpeningHoursSpecification: ferienDaten }),
       sameAs: [betrieb.instagram, betrieb.facebook],
       brand: marken.map((m) => ({ '@type': 'Brand', name: m.name })),
       knowsAbout: ['Dessous', 'BH-Beratung', 'Passform', 'Wäsche für Frauen und Männer', 'Nachtwäsche', 'Bademode', 'Brustprothesen', 'Wäsche nach Brustoperation'],

@@ -1,6 +1,6 @@
 // Kurzfassung für Assistenten und KI-Suchen. Google braucht sie nicht (die Seiten selbst zählen), andere Dienste lesen sie zum Teil.
 // Alles stammt aus denselben Inhaltsdateien wie die Seiten, nichts wird hier neu behauptet.
-import { betrieb, zeitenZeilen } from '../inhalt/betrieb.js';
+import { betrieb, zeitenZeilen, ferienZeilen } from '../inhalt/betrieb.js';
 import { karte } from '../inhalt/karte.js';
 import { marken } from '../inhalt/marken.js';
 import { start } from '../inhalt/start.js';
@@ -34,6 +34,7 @@ export function GET({ site }) {
     '',
     ...zeitenZeilen.map((z) => `- ${z.tage}: ${z.text}`),
     '- Am Montag ist der Laden geschlossen; dann finden die Einzeltermine für die Beratung zu Brustprothesen statt.',
+    ...ferienZeilen.map((z) => `- ${z}.`),
     '',
     '## Sortiment und Beratung',
     '',

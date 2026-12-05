@@ -1,22 +1,31 @@
 // Status nach Schweizer Zeit, Scrollfortschritt je Kapitel und Sätze, deren Worte scharf werden.
 // Fällt das Skript aus oder ist reduzierte Bewegung gewünscht, steht die Seite ruhig untereinander.
 const TAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
-const KURZ = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 const uhr = (m) => `${Math.floor(m / 60)}.${String(m % 60).padStart(2, '0')}`;
 const klemme = (x) => Math.min(1, Math.max(0, x));
 
-/** Liefert, ob jetzt offen ist, und den Satz dazu. Die Zeiten kommen aus inhalt/betrieb.json. */
+/** Liefert, ob jetzt offen ist, und den Satz dazu. Zeiten und Ferien kommen aus inhalt/betrieb.json. */
 export function lage(zeiten, jetzt = new Date()) {
   const teil = {};
-  for (const p of new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zurich', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(jetzt)) teil[p.type] = p.value;
-  const tag = KURZ.indexOf(teil.weekday);
+  for (const p of new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zurich', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(jetzt)) teil[p.type] = p.value;
   const min = (Number(teil.hour) % 24) * 60 + Number(teil.minute);
-  const heute = zeiten[tag] ?? [];
+  // Der Kalendertag in der Schweiz, als UTC-Datum geführt: so stimmen Wochentag und Datum auch über die Zeitumstellung.
+  const amTag = (d) => new Date(Date.UTC(Number(teil.year), Number(teil.month) - 1, Number(teil.day) + d));
+  // Die Zeiten eines Tages. In den Ferien bleibt der Laden zu, egal welcher Wochentag ist.
+  const offenAm = (datum) => {
+    const tag = datum.toISOString().slice(0, 10);
+    return (zeiten.ferien ?? []).some(([von, bis]) => von <= tag && tag <= bis) ? [] : (zeiten[datum.getUTCDay()] ?? []);
+  };
+  const heute = offenAm(amTag(0));
   for (const [von, bis] of heute) if (min >= von && min < bis) return { offen: true, text: `Jetzt geöffnet bis ${uhr(bis)} Uhr` };
   for (const [i, [von]] of heute.entries()) if (min < von) return { offen: false, text: `${i > 0 ? 'Mittagspause, wieder da um' : 'Wir öffnen heute um'} ${uhr(von)} Uhr` };
-  for (let d = 1; d <= 7; d += 1) {
-    const n = (tag + d) % 7;
-    if (zeiten[n]) return { offen: false, text: `Wir öffnen ${d === 1 ? 'morgen' : `am ${TAGE[n]}`} um ${uhr(zeiten[n][0][0])} Uhr` };
+  for (let d = 1; d <= 60; d += 1) {
+    const datum = amTag(d);
+    const naechste = offenAm(datum);
+    if (!naechste.length) continue;
+    const wann = d === 1 ? 'morgen' : d < 7 ? `am ${TAGE[datum.getUTCDay()]}` : `am ${TAGE[datum.getUTCDay()]}, ${datum.getUTCDate()}. ${MONATE[datum.getUTCMonth()]}`;
+    return { offen: false, text: `Wir öffnen ${wann} um ${uhr(naechste[0][0])} Uhr` };
   }
   return null;
 }

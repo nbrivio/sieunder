@@ -20,7 +20,7 @@ Alles, was sich ändert, liegt unter `inhalt/`, getrennt vom Code. Eine Änderun
 
 | Datei | Inhalt |
 | --- | --- |
-| `inhalt/betrieb.json` | Name, Adresse, Koordinaten, Kontakt, Team und Öffnungszeiten. Kopf, Fuss, Menü, Startseite, strukturierte Daten und `llms.txt` lesen hier |
+| `inhalt/betrieb.json` | Name, Adresse, Koordinaten, Kontakt, Team und Öffnungszeiten. Kopf, Fuss, Menü, Startseite, strukturierte Daten und `llms.txt` lesen hier. Unter `ferien` stehen Tage, an denen der Laden ganz zu bleibt (`von`, `bis` als JJJJ-MM-TT, beide zählen mit): Die Anzeige «Jetzt geöffnet» und die strukturierten Daten richten sich danach. Den sichtbaren Hinweis dazu setzt `inhalt/hinweis.json` |
 | `inhalt/marken.json` | Die geführten Marken. Mit `bild` (Datei unter `src/assets/bilder/marken/`) erscheint beim Überfahren des Namens ein Produktbild |
 | `inhalt/start.json`, Schlüssel `gruss` | Der handgeschriebene Gruss im Fuss. Nach einer Änderung `npm run handschrift` ausführen, sonst bricht der Bau ab |
 | `inhalt/karte.json` | Strassen rund um den Laden für die gestickte Karte, aus OpenStreetMap |

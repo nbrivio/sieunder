@@ -1,5 +1,6 @@
 import { z } from 'astro/zod';
 import roh from '../../inhalt/hinweis.json';
+import { heute } from './datum.js';
 
 const tag = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Datum als JJJJ-MM-TT');
 
@@ -18,11 +19,6 @@ const schema = z
   );
 
 const hinweis = schema.parse(roh);
-
-/** Heutiges Datum in der Schweiz als JJJJ-MM-TT. */
-function heute() {
-  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Zurich' }).format(new Date());
-}
 
 /** Der Hinweis, falls heute einer gilt, sonst null. Der tägliche Neubau hält das aktuell. */
 export function gueltigerHinweis(stichtag = heute()) {
