@@ -7,7 +7,8 @@
     'lead bild';
   grid-template-rows: auto 1fr;
   column-gap: clamp(32px, 5vw, 88px);
-  padding: clamp(112px, 10vw, 150px) var(--rand) clamp(40px, 6vw, 80px);
+  /* Die Leiste schwebt; mit Hinweisband rückt sie um --band-h nach unten, der Titel mit ihr. */
+  padding: calc(var(--band-h) + clamp(112px, 10vw, 150px)) var(--rand) clamp(40px, 6vw, 80px);
 }
 .u-kopf h1 {
   grid-area: titel;
@@ -56,7 +57,7 @@
       'bild'
       'lead';
     grid-template-rows: auto;
-    padding-top: 112px;
+    padding-top: calc(var(--band-h) + 112px);
   }
   .u-blick {
     aspect-ratio: 4 / 3;
