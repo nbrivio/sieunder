@@ -15,7 +15,7 @@
 | 20 | Ladenbilder sind von 2013 und klein (1500 Pixel). | Neue Aufnahmen | Nicolas |
 | 21 | Bewegtbild fehlt: ein ruhiges Video (Stoff im Licht, Laden am Morgen) brächte am meisten Gefühl. | Zehn Sekunden vom Handy auf Stativ als Test | Nicolas |
 | 24 | Soll Sandra im Kapitel Brustprothesen namentlich stehen? | Ja, so steht es auf der alten Seite | Inhaberin |
-| 26 | Impressum und Datenschutz sind Entwürfe und nicht rechtlich geprüft. Seit 6. Dez. 26 nachgeschärft (siehe Entscheid 34). | Gegenlesen lassen, dann `freigegeben` in `inhalt/seiten.json` setzen. Die übrigen Texte der Unterseiten (Marken, Über uns, Brustprothesen) sind seit 21. Nov. 26 abgenommen; nur diese beiden Rechtstexte halten die Freigabe noch zurück | Nicolas |
+
 | 27 | «So läuft ein Termin ab» auf der Brustprothesen-Seite ist ein Vorschlag. | Mit Sandra abgleichen | Inhaberin |
 | 28 | Markenseite listet nur Namen. Je Marke ein eigener Abschnitt bringt Suchtreffer wie «Marie Jo Amriswil». | Mit zwei bis drei Marken beginnen | Nicolas |
 | 29 | Trockenlauf für die richtige Adresse kann jetzt in die Bau-Strecke: Alle Weiterleitungen haben ihr Ziel. Er läuft aber erst grün, wenn die Texte freigegeben sind. | Mit der Freigabe einschalten | Nicolas |
