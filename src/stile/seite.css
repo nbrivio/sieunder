@@ -221,12 +221,14 @@ h1 {
   font-style: normal;
 }
 
-/* Fährt man über einen Markennamen, erscheint ein Bild der Marke und folgt dem Zeiger. Auf dem Handy genügt ein Tippen. */
-.zeile li[data-hat-bild] {
-  cursor: pointer;
+/* Markennamen färben sich beim Überfahren. Das Bild je Marke ist vorerst ausgeschaltet (markenBilderZeigen in index.astro). */
+.zeile li {
   transition: color 0.3s;
 }
-.zeile li[data-hat-bild]:hover {
+.zeile li[data-hat-bild] {
+  cursor: pointer;
+}
+.zeile li:hover {
   color: var(--se-koralle);
 }
 .m-schau {
@@ -521,6 +523,9 @@ h2.gross {
 .m-text {
   grid-column: 8 / 13;
 }
+.menschen.ohne-bild .m-text {
+  grid-column: 3 / 11;
+}
 .m-text .gross {
   margin-top: 20px;
   font-size: clamp(34px, 4.4vw, 66px);
@@ -643,6 +648,7 @@ h2.gross {
   .l-klein,
   .m-bild,
   .m-text,
+  .menschen.ohne-bild .m-text,
   .s-links,
   .s-rechts {
     grid-column: 1 / -1;

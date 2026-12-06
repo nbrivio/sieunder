@@ -25,8 +25,14 @@ if (istLive && !start.freigegeben) {
 const breiten = [480, 800, 1200];
 
 // Produktbilder je Marke. Fehlt die Datei zu einem Eintrag, bricht der Bau ab.
+// Vorerst ausgeschaltet (Entscheid Nicolas, 6. Dez. 26): Beim Überfahren der Markennamen erscheint kein Bild.
+// Zum Wiedereinschalten auf true setzen; die Zuordnung in inhalt/marken.json bleibt erhalten.
+const markenBilderZeigen = false;
+
+// Solange das Porträt fehlt, zeigt die Testseite einen Platzhalter. Auf der richtigen Adresse steht der Text allein.
+const portraetHinweis = istLive ? undefined : start.menschen.bildHinweis;
 const markenDateien = import.meta.glob('../assets/bilder/marken/*.{jpg,png}', { eager: true });
-const markenBilder = marken.filter((m) => m.bild).map((m) => {
+const markenBilder = marken.filter((m) => markenBilderZeigen && m.bild).map((m) => {
   const datei = Object.entries(markenDateien).find(([pfadName]) => pfadName.endsWith(`/${m.bild}`));
   if (!datei) throw new Error(`Bild zur Marke ${m.name} fehlt: src/assets/bilder/marken/${m.bild}`);
   return { name: m.name, bild: datei[1].default };
@@ -70,7 +76,7 @@ const drittel = '(max-width: 860px) 46vw, 27vw';
 
   <section id="marken" class="marken" aria-labelledby="t-marken">
     <h2 id="t-marken" class="etikett">{start.markenTitel}</h2>
-    <ul class="zeile" data-worte>{marken.map((m) => <li data-hat-bild={m.bild ? m.name : undefined}>{m.name}</li>)}</ul>
+    <ul class="zeile" data-worte>{marken.map((m) => <li data-hat-bild={markenBilderZeigen && m.bild ? m.name : undefined}>{m.name}</li>)}</ul>
     {markenBilder.length > 0 && (
       <div class="m-schau" data-schau aria-hidden="true">
         <figure>{markenBilder.map((m) => <Image src={m.bild} alt="" data-marke={m.name} widths={[320, 640]} sizes="(max-width: 860px) 60vw, 22vw" quality={72} />)}</figure>
@@ -104,8 +110,8 @@ const drittel = '(max-width: 860px) 46vw, 27vw';
     <figure class="l-klein"><Image src={laden2} alt="Sitzecke im Laden mit Bistrotisch, Spiegel und Wäsche an der Wand" widths={[480, 800]} sizes="(max-width: 860px) 82vw, 30vw" quality={72} /></figure>
   </section>
 
-  <section id="menschen" class="menschen" aria-labelledby="t-menschen">
-    {start.menschen.bildHinweis && <p class="m-bild">{start.menschen.bildHinweis}</p>}
+  <section id="menschen" class:list={['menschen', { 'ohne-bild': !portraetHinweis }]} aria-labelledby="t-menschen">
+    {portraetHinweis && <p class="m-bild">{portraetHinweis}</p>}
     <div class="m-text">
       <h2 id="t-menschen" class="etikett">{start.menschen.etikett}</h2>
       <p class="gross"><Betont text={start.menschen.namen} /></p>
