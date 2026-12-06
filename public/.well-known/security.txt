@@ -1,0 +1,4 @@
+Contact: mailto:info@sieunder-dessous.ch
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: de, en
+Canonical: https://www.sieunder-dessous.ch/.well-known/security.txt
