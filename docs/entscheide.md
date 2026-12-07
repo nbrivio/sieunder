@@ -53,3 +53,5 @@ Regel mit Begründung. Neue Einträge unten anfügen, mit Datum.
 
 36. **Marken nach vier Welten** (Liste von Nicolas): Für Sie, Für Ihn, & mehr, Bademode. Eine Marke kann in mehreren Welten stehen (Hanro, Marie Jo, Anita) und dort anders heissen (Mey für Ihn als «Mey Men»). Neu: Amoena, Happy Undies, Purschoen, Watercult, PrimaDonna, Volans, DnuD, Charmline, Nuria Ferrer, Nathalie Schweizer. Damit ist offener Punkt 14 erledigt.
 37. **Punkt «Jetzt geöffnet» grösser** (14 statt 10 px).
+38. **Bild an der Ballettstange entfernt** (Nicolas, 7. Dez. 26). Die Collage hat noch drei Tagbilder; die Datei ist aus dem Repo gelöscht.
+39. **Hinweisband im offenen Menü ausgeblendet.** Es lag sonst abgeschnitten über der Karte; nach dem Schliessen erscheint es wieder.

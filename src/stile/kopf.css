@@ -121,6 +121,13 @@ html.karte-bewegt .kopf {
 html.karte-bewegt .band {
   top: var(--seite-y);
 }
+/* Im offenen Menü tritt das Hinweisband zurück: Es läge sonst abgeschnitten über der Karte. */
+.band {
+  transition: opacity 0.3s;
+}
+html.karte .band {
+  opacity: 0;
+}
 html.karte .m-schau {
   display: none;
 }

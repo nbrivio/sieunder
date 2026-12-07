@@ -10,7 +10,6 @@ import { istLive } from '../inhalt/stufe.js';
 import { pfad } from '../inhalt/pfad.js';
 import kopf from '../assets/bilder/kopf.jpg';
 import tag1 from '../assets/bilder/tag-1.jpg';
-import tag2 from '../assets/bilder/tag-2.jpg';
 import tag3 from '../assets/bilder/tag-3.jpg';
 import tag4 from '../assets/bilder/tag-4.jpg';
 import nacht1 from '../assets/bilder/nacht-1.jpg';
@@ -89,7 +88,6 @@ const drittel = '(max-width: 860px) 46vw, 27vw';
     <div class="haft">
       <p class="c-satz c-tag gross">{tag.vor} <em class="c-zeile">{tag.betont}</em> <span class="c-zeile">{tag.nach}</span></p>
       <figure class="c-bild c-1"><Image src={tag1} alt="Frau im beigen Trenchcoat über einem zartrosa BH sitzt in einem rosa Samtsessel" widths={breiten} sizes={halb} quality={70} /></figure>
-      <figure class="c-bild c-2"><Image src={tag2} alt="Frau in dunkler Spitzenwäsche lehnt an einer Ballettstange" widths={breiten} sizes={halb} quality={70} /></figure>
       <figure class="c-bild c-3"><Image src={tag3} alt="Frau in zartrosa BH und offenem Trenchcoat lehnt lächelnd im Sessel" widths={breiten} sizes={halb} quality={70} /></figure>
       <figure class="c-bild c-4"><Image src={tag4} alt="Mann in Loungewear liegt entspannt auf einer Lederbank" widths={breiten} sizes={halb} quality={70} /></figure>
       <p class="c-satz c-nacht gross">{nacht.vor} <em class="c-zeile">{nacht.betont}</em> <span class="c-zeile">{nacht.nach}</span></p>
