@@ -55,3 +55,4 @@ Regel mit Begründung. Neue Einträge unten anfügen, mit Datum.
 37. **Punkt «Jetzt geöffnet» grösser** (14 statt 10 px).
 38. **Bild an der Ballettstange entfernt** (Nicolas, 7. Dez. 26). Die Collage hat noch drei Tagbilder; die Datei ist aus dem Repo gelöscht.
 39. **Hinweisband im offenen Menü ausgeblendet.** Es lag sonst abgeschnitten über der Karte; nach dem Schliessen erscheint es wieder.
+40. **Texte nachgeschärft** (Nicolas, 7. Dez. 26). Startseite «Komm herein»: persönlicher Text von Sandra im Du mit Gruss «Sandra & Team». Über uns: Ladentext auf einen Satz gekürzt, «für sie & ihn». Brustprothesen: Kopfbild, Einstieg, zweiter Absatz und der Ablauf «So läuft ein Termin ab» entfernt; Anita und Amoena, «Einzeltermine nach Anfrage, montags». Marken: «mey men» klein, Pure Pure unter «& mehr». Hinweisband mit neuem Wortlaut.

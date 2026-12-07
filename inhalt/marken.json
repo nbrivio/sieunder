@@ -1,6 +1,6 @@
 [
   {"name": "Marie Jo", "fuer": ["sie", "bad"], "bild": "marie-jo.jpg"},
-  {"name": "Mey", "fuer": ["sie", "er"], "namen": {"er": "Mey Men"}, "bild": "mey.jpg"},
+  {"name": "Mey", "fuer": ["sie", "er"], "namen": {"er": "mey men"}, "bild": "mey.jpg"},
   {"name": "Anita", "fuer": ["sie", "bad"], "bild": "anita.jpg"},
   {"name": "Amoena", "fuer": ["sie"]},
   {"name": "Happy Undies", "fuer": ["sie"]},
@@ -14,6 +14,7 @@
   {"name": "Olaf Benz", "fuer": ["er"], "bild": "olaf-benz.jpg"},
   {"name": "Keine Schwester", "fuer": ["mehr"]},
   {"name": "Purschoen", "fuer": ["mehr"]},
+  {"name": "Pure Pure", "fuer": ["mehr"]},
   {"name": "Lidea", "fuer": ["bad"], "bild": "lidea.jpg"},
   {"name": "Watercult", "fuer": ["bad"]},
   {"name": "PrimaDonna", "fuer": ["bad"]},

@@ -144,3 +144,11 @@
     mask: url('../assets/marke/logo.svg') center / contain no-repeat;
   }
 }
+
+/* Gruss unter einem persönlichen Text, in der Titelschrift. */
+.gruss {
+  font-family: var(--se-font-titel);
+  font-style: italic;
+  font-size: 1.5em;
+  line-height: 1.2;
+}

@@ -4,12 +4,12 @@
 import { Image } from 'astro:assets';
 import Betont from './Betont.astro';
 
-// «oben» hält den oberen Bildrand fest, wenn dort ein Gesicht liegt.
+// «oben» hält den oberen Bildrand fest, wenn dort ein Gesicht liegt. Bild und Einstieg sind freiwillig.
 const { titel, lead, bild, alt, oben = false } = Astro.props;
 ---
 
-<header class="u-kopf">
+<header class:list={['u-kopf', { 'ohne-bild': !bild }]}>
   <h1 class="gross"><Betont text={titel} /></h1>
-  <figure class:list={['u-blick', { oben }]}><Image src={bild} alt={alt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 42vw" quality={72} loading="eager" fetchpriority="high" /></figure>
-  <p class="lead">{lead}</p>
+  {bild && <figure class:list={['u-blick', { oben }]}><Image src={bild} alt={alt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 42vw" quality={72} loading="eager" fetchpriority="high" /></figure>}
+  {lead && <p class="lead">{lead}</p>}
 </header>

@@ -102,7 +102,8 @@ const drittel = '(max-width: 860px) 46vw, 27vw';
     <figure class="l-gross"><Image src={laden1} alt="Blick durch den Laden: Präsentationstisch mit Dessous, Kommoden und Wäsche an den Wänden" widths={[640, 960, 1500]} sizes="(max-width: 860px) 100vw, 62vw" quality={72} /></figure>
     <div class="l-text">
       <h2 id="t-laden" class="gross"><Betont text={start.laden.titel} /></h2>
-      <p>{start.laden.text}</p>
+      {start.laden.text.map((absatz) => <p>{absatz}</p>)}
+      {start.laden.gruss && <p class="gruss">{start.laden.gruss}</p>}
       <p class="etikett"><a class="ort" href={route} rel="noopener">{betrieb.strasse}, {betrieb.ort}</a></p>
     </div>
     <figure class="l-klein"><Image src={laden2} alt="Sitzecke im Laden mit Bistrotisch, Spiegel und Wäsche an der Wand" widths={[480, 800]} sizes="(max-width: 860px) 82vw, 30vw" quality={72} /></figure>
@@ -136,7 +137,7 @@ const drittel = '(max-width: 860px) 46vw, 27vw';
       <div class="wege">
         <a class="knopf" href={telefonZiel}>{telefonAnzeige}</a>
         <a href={`mailto:${betrieb.email}`}>{betrieb.email}</a>
-        <a href={pfad('/beratung/brustprothesen/')}>So läuft ein Termin ab</a>
+        <a href={pfad('/beratung/brustprothesen/')}>Mehr zur Beratung</a>
       </div>
     </div>
   </section>

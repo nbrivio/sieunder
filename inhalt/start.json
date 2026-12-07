@@ -10,7 +10,14 @@
   "collageNacht": "Das richtige Gefühl auf der Haut verändert, wie du *in der Nacht* schläfst",
   "laden": {
     "titel": "Komm *herein*",
-    "text": "Bei uns darfst du anfassen, anprobieren und alles fragen. Auf dich warten feine Dessous, Wäsche für den Tag und die Nacht, Bademode und Homewear zum Einkuscheln, für sie und für ihn. Wir haben Zeit für dich und kennen jedes Stück im Laden. Und du gehst erst, wenn es sich richtig anfühlt."
+    "text": [
+      "Ich bin Sandra Brivio.",
+      "Seit 20 Jahren begleite ich Menschen auf dem Weg zu Dessous und Wäsche, in denen sie sich rundum wohl und schön fühlen.",
+      "Eine persönliche und individuelle Beratung liegt mir besonders am Herzen.",
+      "Fachwissen, Zeit und Vertrauen bilden die Grundlage unserer Beratung.",
+      "Ich freue mich, dich bei uns im Sie&Er Dessous begrüssen zu dürfen."
+    ],
+    "gruss": "Sandra & Team"
   },
   "menschen": {
     "etikett": "Wer dahinter steht",
@@ -24,11 +31,11 @@
   },
   "brust": {
     "etikett": "Einfühlsame Beratung für Brustprothesen",
-    "satz": "Eine Brustoperation ist ein Wendepunkt. Und dann stellt sich die Frage: *Wie weiter?*",
+    "satz": "Eine Brustoperation ist ein Wendepunkt. Dann stellt sich die Frage: *Wie weiter?*",
     "text": "Wir nehmen uns Zeit für dich, in Ruhe und unter vier Augen. Sandra Brivio, Inhaberin, ist dafür eigens ausgebildet und begleitet dich von der ersten Frage bis zum Stück, das sich richtig anfühlt.",
     "punkte": [
-      { "begriff": "Was du bei uns findest", "text": "Brustprothesen, passende BHs, Dessous und Bademode von Anita" },
-      { "begriff": "Wann", "text": "Einzeltermine am Montag, wenn der Laden für alle anderen geschlossen ist" },
+      { "begriff": "Was du bei uns findest", "text": "Brustprothesen, passende BHs, Dessous und Bademode von Anita und Amoena" },
+      { "begriff": "Wann", "text": "Einzeltermine nach Anfrage, montags" },
       { "begriff": "Wie", "text": "Nach Voranmeldung, am Telefon oder per Mail" }
     ]
   },

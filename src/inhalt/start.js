@@ -19,7 +19,8 @@ const schema = z.object({
   collage: satz,
   // Derselbe Satz für die Nacht: Er löst den Tagessatz ab, sobald das dunkle Bild den Schirm füllt.
   collageNacht: satz,
-  laden: z.object({ titel, text: absatz }),
+  // Der Ladentext steht in Absätzen, darunter ein Gruss.
+  laden: z.object({ titel, text: z.array(z.string().min(10).max(300)).min(1), gruss: z.string().min(1).max(60).optional() }),
   menschen: z.object({ etikett: titel, namen: titel, text: absatz, bildHinweis: z.string().min(1).optional() }),
   beratung: z.object({ etikett: titel, satz }),
   brust: z.object({

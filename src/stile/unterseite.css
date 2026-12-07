@@ -10,6 +10,10 @@
   /* Die Leiste schwebt; mit Hinweisband rückt sie um --band-h nach unten, der Titel mit ihr. */
   padding: calc(var(--band-h) + clamp(112px, 10vw, 150px)) var(--rand) clamp(40px, 6vw, 80px);
 }
+.u-kopf.ohne-bild {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'titel' 'lead';
+}
 .u-kopf h1 {
   grid-area: titel;
   align-self: start;

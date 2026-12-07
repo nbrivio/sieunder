@@ -10,31 +10,16 @@
     "seitentitel": "Über uns und unseren Laden in Amriswil",
     "beschreibung": "Sandra Brivio und Denise Stoffner beraten seit 20 Jahren an der Bahnhofstrasse 6 in Amriswil zu Dessous, Wäsche und Bademode.",
     "titel": "Wer *dahinter* steht",
-    "ladenTitel": "Unser *Laden*"
+    "ladenTitel": "Unser *Laden*",
+    "ladenText": "Auf dich warten feine Dessous, Wäsche für den Tag und die Nacht, Bademode und Homewear zum Einkuscheln, für sie & ihn."
   },
   "brust": {
     "seitentitel": "Brustprothesen und passende BHs in Amriswil",
-    "beschreibung": "Einfühlsame Beratung nach einer Brustoperation: Brustprothesen, passende BHs und Bademode von Anita. Einzeltermine am Montag in Amriswil.",
+    "beschreibung": "Beratung nach einer Brustoperation: Brustprothesen, BHs und Bademode von Anita und Amoena. Einzeltermine nach Anfrage, montags, in Amriswil.",
     "titel": "Einfühlsame Beratung für *Brustprothesen*",
     "mehrTitel": "Mehr als die gewohnte *Form*",
     "mehr": [
-      "Zum Glück gibt es heute Prothesen und Wäsche, die nicht nur die gewohnte Form zurückgeben, sondern auch Selbstvertrauen und Zuversicht. Sandra Brivio, Inhaberin von «Sie&Er Dessous», hat sich dafür eigens ausbilden lassen und berät dich fundiert und einfühlsam.",
-      "Die Prothesen von Anita sind rundum angenehm zu tragen und geben deiner Brust wieder eine natürliche Silhouette. Dazu kommen Spezial-BHs, Dessous und Bademode, die nicht nur gut sitzen und halten: Du fühlst dich darin auch in Zukunft attraktiv, weiblich und modisch."
-    ],
-    "ablaufTitel": "So läuft ein *Termin* ab",
-    "ablauf": [
-      {
-        "titel": "Du meldest dich",
-        "text": "Am Telefon oder per Mail. Wir finden einen Montag, der dir passt."
-      },
-      {
-        "titel": "Wir haben den Laden für uns",
-        "text": "Am Montag ist geschlossen. Niemand kommt herein, niemand hört zu."
-      },
-      {
-        "titel": "Du probierst in Ruhe",
-        "text": "Wir zeigen dir, was es gibt, und nehmen uns die Zeit, bis es sich richtig anfühlt."
-      }
+      "Zum Glück gibt es heute Prothesen und Wäsche, die nicht nur die gewohnte Form zurückgeben, sondern auch Selbstvertrauen und Zuversicht. Sandra Brivio, Inhaberin von «Sie&Er Dessous», hat sich dafür eigens ausbilden lassen und berät dich fundiert und einfühlsam."
     ]
   },
   "impressum": {

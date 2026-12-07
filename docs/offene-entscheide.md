@@ -15,7 +15,6 @@
 | 21 | Bewegtbild fehlt: ein ruhiges Video (Stoff im Licht, Laden am Morgen) brächte am meisten Gefühl. | Zehn Sekunden vom Handy auf Stativ als Test | Nicolas |
 | 24 | Soll Sandra im Kapitel Brustprothesen namentlich stehen? | Ja, so steht es auf der alten Seite | Inhaberin |
 
-| 27 | «So läuft ein Termin ab» auf der Brustprothesen-Seite ist ein Vorschlag. | Mit Sandra abgleichen | Inhaberin |
 | 28 | Markenseite listet nur Namen. Je Marke ein eigener Abschnitt bringt Suchtreffer wie «Marie Jo Amriswil». | Mit zwei bis drei Marken beginnen | Nicolas |
 | 29 | Trockenlauf für die richtige Adresse kann jetzt in die Bau-Strecke: Alle Weiterleitungen haben ihr Ziel. Er läuft aber erst grün, wenn die Texte freigegeben sind. | Mit der Freigabe einschalten | Nicolas |
 

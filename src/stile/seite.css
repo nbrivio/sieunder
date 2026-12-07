@@ -459,6 +459,12 @@ h1 {
   max-width: 28em;
   margin-top: 22px;
 }
+.l-text p + p {
+  margin-top: 12px;
+}
+.l-text .gruss + p {
+  margin-top: 22px;
+}
 .ort {
   display: inline-block;
   padding: 12px 0;
