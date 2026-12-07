@@ -48,3 +48,8 @@ Regel mit Begründung. Neue Einträge unten anfügen, mit Datum.
 33. **Kein Platzhalter fürs Porträt auf der richtigen Adresse.** Solange das Porträt von Sandra und Denise fehlt, zeigt nur die Testseite den Rahmen «Porträt folgt». Live steht der Text allein.
 34. **Rechtstexte nachgeschärft.** Impressum: Der Satz zu den Herstellerbildern behauptet kein Einverständnis mehr, sondern nennt die Rechte bei den Herstellern. Datenschutz: Kontakt mit Telefon und Mail, Übermittlung in die USA mit Hinweis auf das Swiss-U.S. Data Privacy Framework, Postfach bei Hostpoint, Hinweis auf den EDÖB.
 35. **Rechtstexte freigegeben (6. Dez. 26).** Nicolas gibt Impressum und Datenschutz in der Fassung vom 6. Dez. 26 frei; `inhalt/seiten.json` ist freigegeben, die Stufe `live` kann bauen.
+
+## 7. Dez. 26
+
+36. **Marken nach vier Welten** (Liste von Nicolas): Für Sie, Für Ihn, & mehr, Bademode. Eine Marke kann in mehreren Welten stehen (Hanro, Marie Jo, Anita) und dort anders heissen (Mey für Ihn als «Mey Men»). Neu: Amoena, Happy Undies, Purschoen, Watercult, PrimaDonna, Volans, DnuD, Charmline, Nuria Ferrer, Nathalie Schweizer. Damit ist offener Punkt 14 erledigt.
+37. **Punkt «Jetzt geöffnet» grösser** (14 statt 10 px).

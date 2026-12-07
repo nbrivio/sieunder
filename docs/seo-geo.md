@@ -14,10 +14,10 @@ Stand: 3. Dez. 26
 
 | Bereich | Umsetzung |
 | --- | --- |
-| Strukturierte Daten | `ClothingStore` mit Adresse, Region, Koordinaten, Kartenverweis, Öffnungszeiten, Logo, Slogan, allen 13 Marken, Themen, Team (Sandra Brivio, Inhaberin; Denise Stoffner) und zwei Angeboten |
+| Strukturierte Daten | `ClothingStore` mit Adresse, Region, Koordinaten, Kartenverweis, Öffnungszeiten, Logo, Slogan, allen Marken, Themen, Team (Sandra Brivio, Inhaberin; Denise Stoffner) und zwei Angeboten |
 | Angebot Brustprothesen | Eigener `Service` mit Anita, Montagsterminen und Voranmeldung, auf jeder Seite unter derselben Kennung |
 | Seitentypen | Über uns als `AboutPage`, Marken als `CollectionPage` mit Markenliste, Brustprothesen-Seite verweist auf das Angebot |
-| llms.txt | Steckbrief mit Lage, Öffnungszeiten, Sortiment, Brustprothesen-Beratung, Marken für Sie und für Ihn, Seitenübersicht |
+| llms.txt | Steckbrief mit Lage, Öffnungszeiten, Sortiment, Brustprothesen-Beratung, Marken nach Welten (für Sie, für Ihn, & mehr, Bademode), Seitenübersicht |
 | Titel | Impressum und Datenschutz ohne doppelten Markennamen |
 | Logo | `public/logo.png`, 600 Pixel breit, für Suchmaschinen und Profile |
 | Unverändert gut | Ein `h1` je Seite, Überschriften lückenlos, Alt-Texte, Beschreibungen unter 160 Zeichen, Sitemap mit echtem Änderungsdatum, kanonische Adressen, alles als fertiges HTML ohne Skript lesbar |

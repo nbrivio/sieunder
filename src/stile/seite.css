@@ -92,14 +92,15 @@ h1 {
   font-size: 15px;
 }
 .status i {
-  width: 10px;
-  height: 10px;
+  flex: none;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   background: rgb(255 255 255 / 0.7);
 }
 .status.offen i {
   background: #7be0a4;
-  box-shadow: 0 0 0 4px rgb(123 224 164 / 0.25);
+  box-shadow: 0 0 0 5px rgb(123 224 164 / 0.25);
 }
 .a-paar {
   display: none;

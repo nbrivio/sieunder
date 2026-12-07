@@ -10,7 +10,6 @@
 | 11 | Messung ohne vorgeschalteten Dienst: nur Suchkonsole? | Vor dem Umzug nochmals entscheiden | Nicolas |
 | 12 | Vorhandene Herstellerbilder stammen teils von 2018. Dürfen ältere Saisons gezeigt werden, und sind die Linien noch im Laden? | Dauerlinien ja, ausgelaufene Saisonfarben nur als Stimmungsbild ohne Produktnennung | Inhaberin |
 | 13 | Gibt es eigene Aufnahmen von Laden, Team und Beratung in guter Qualität, neuer als 2013? | Sonst ein halber Tag Shooting | Nicolas |
-| 14 | Zuordnung der Marken zu «Sie» und «Er» in `inhalt/marken.json` ist eine Annahme. | Im Laden bestätigen | Inhaberin |
 | 19 | Porträt von Sandra und Denise fehlt. | Bild in den Ordner `Bilder/` legen | Nicolas |
 | 20 | Ladenbilder sind von 2013 und klein (1500 Pixel). | Neue Aufnahmen | Nicolas |
 | 21 | Bewegtbild fehlt: ein ruhiges Video (Stoff im Licht, Laden am Morgen) brächte am meisten Gefühl. | Zehn Sekunden vom Handy auf Stativ als Test | Nicolas |

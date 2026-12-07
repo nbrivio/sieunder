@@ -2,7 +2,7 @@
 // Alles stammt aus denselben Inhaltsdateien wie die Seiten, nichts wird hier neu behauptet.
 import { betrieb, zeitenZeilen, ferienZeilen } from '../inhalt/betrieb.js';
 import { karte } from '../inhalt/karte.js';
-import { marken } from '../inhalt/marken.js';
+import { welten, markenIn } from '../inhalt/marken.js';
 import { start } from '../inhalt/start.js';
 import { seiten } from '../inhalt/seiten.js';
 import { pfad } from '../inhalt/pfad.js';
@@ -11,7 +11,6 @@ const ohneSterne = (text) => text.replaceAll('*', '');
 
 export function GET({ site }) {
   const voll = (ziel) => new URL(pfad(ziel), site).href;
-  const fuer = (wen) => marken.filter((m) => m.fuer.includes(wen)).map((m) => m.name).join(', ');
   const [bx, by] = karte.bahnhof;
   const meter = Math.round(Math.hypot(bx, by) / 50) * 50;
   const team = betrieb.team.map((p) => (p.rolle ? `${p.name} (${p.rolle})` : p.name)).join(' und ');
@@ -50,13 +49,12 @@ export function GET({ site }) {
     '',
     '## Marken',
     '',
-    `- Für Sie: ${fuer('sie')}`,
-    `- Für Ihn: ${fuer('er')}`,
+    ...welten.map((w) => `- ${w.titel}: ${markenIn(w.schluessel).join(', ')}`),
     '',
     '## Seiten',
     '',
     `- [Startseite](${voll('/')}): Laden, Marken, Beratung, Öffnungszeiten`,
-    `- [Marken](${voll('/marken/')}): alle geführten Marken für Sie und für Ihn`,
+    `- [Marken](${voll('/marken/')}): alle geführten Marken für Sie, für Ihn, & mehr und Bademode`,
     `- [Über uns](${voll('/ueber-uns/')}): wer berät und wie der Laden aussieht`,
     `- [Beratung für Brustprothesen](${voll('/beratung/brustprothesen/')}): Angebot, Termine am Montag, Ablauf`,
     `- [Impressum](${voll('/impressum/')})`,
