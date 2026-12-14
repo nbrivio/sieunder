@@ -1,4 +1,5 @@
 ---
+import { kopfWechsel } from '../skripte/kopfwechsel.js';
 import '../stile/tokens.css';
 import '../stile/grund.css';
 import '../stile/kopf.css';
@@ -163,6 +164,10 @@ const graph = {
     <meta name="twitter:description" content={beschreibung} />
     <meta name="twitter:image" content={vorschau} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />
+    {start && (
+      /* Wechsel des Auftaktbilds, siehe src/skripte/kopfwechsel.js. Die Prüfsumme trägt astro.config.mjs ein. */
+      <script is:inline set:html={kopfWechsel} />
+    )}
   </head>
   <body>
     {/* Die ganze Seite in einer Hülle: Öffnet das Menü, schrumpft sie zur Karte. */}

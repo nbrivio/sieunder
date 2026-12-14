@@ -23,6 +23,19 @@
   /* Die Frau sitzt rechts der Mitte. So bleibt sie im Bild, wenn es zur Karte wird und auf dem Handy schmal steht. */
   object-position: 66% 22%;
 }
+/* Das zweite Bild: Die Frau steht etwas rechts der Mitte. Gezeigt wird es nur, wenn das Skript im Kopf es wählt. */
+.a-bild-2 {
+  display: none;
+}
+.a-karte .a-bild-2 {
+  object-position: 58% 20%;
+}
+[data-kopf='1'] .a-bild-1 {
+  display: none;
+}
+[data-kopf='1'] .a-bild-2 {
+  display: block;
+}
 /* Der Schleier liegt nur dort, wo Text steht: unten im Bild. Gesicht und Spitze bleiben frei. */
 .a-karte::after {
   content: '';
@@ -32,6 +45,20 @@
     linear-gradient(180deg, rgb(65 54 48 / 0.34), rgb(65 54 48 / 0) 22%),
     linear-gradient(0deg, rgb(52 42 37 / 0.94), rgb(52 42 37 / 0.7) 24%, rgb(52 42 37 / 0) 50%);
   opacity: calc(1 - var(--p) * 1.6);
+}
+/* Marie Jo, die Marke des Bildes: klein und hell unten rechts im Bild, deutlich kleiner als unser Logo im Kopf.
+   Sie liegt über dem Schleier und wandert mit dem Bild, wenn es zur Karte wird. */
+.a-marke {
+  position: absolute;
+  z-index: 1;
+  right: var(--rand);
+  bottom: clamp(30px, 5svh, 48px);
+  width: clamp(64px, 5.6vw, 92px);
+  aspect-ratio: 345 / 56;
+  background: var(--se-weiss);
+  opacity: 0.9;
+  -webkit-mask: url('../assets/marke/marie-jo.svg') center / contain no-repeat;
+  mask: url('../assets/marke/marie-jo.svg') center / contain no-repeat;
 }
 .a-text {
   position: absolute;

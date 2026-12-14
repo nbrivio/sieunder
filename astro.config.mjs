@@ -1,9 +1,11 @@
 import { defineConfig } from 'astro/config';
 import { execFileSync } from 'node:child_process';
 import { copyFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import sitemap from '@astrojs/sitemap';
 import { weiterleitungen } from './src/inhalt/weiterleitungen.js';
+import { kopfWechsel } from './src/skripte/kopfwechsel.js';
 
 // Adresse und Unterpfad kommen aus der Umgebung, damit dieselbe Quelle auf der Testadresse
 // und später auf www.sieunder-dessous.ch läuft. Die bisherige Seite ist unter www indexiert,
@@ -72,6 +74,10 @@ export default defineConfig({
         "base-uri 'self'",
         "form-action 'none'",
       ],
+      // Das kleine Skript im Kopf der Startseite (Wechsel des Auftaktbilds) steht als Text in der Seite und braucht seine Prüfsumme.
+      scriptDirective: {
+        hashes: [`sha256-${createHash('sha256').update(kopfWechsel).digest('base64')}`],
+      },
     },
   },
 });

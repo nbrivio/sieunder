@@ -9,6 +9,7 @@ import { start } from '../inhalt/start.js';
 import { istLive } from '../inhalt/stufe.js';
 import { pfad } from '../inhalt/pfad.js';
 import kopf from '../assets/bilder/kopf.jpg';
+import kopf2 from '../assets/bilder/kopf-2.jpg';
 import tag1 from '../assets/bilder/tag-1.jpg';
 import tag3 from '../assets/bilder/tag-3.jpg';
 import tag4 from '../assets/bilder/tag-4.jpg';
@@ -58,7 +59,11 @@ const drittel = '(max-width: 860px) 46vw, 27vw';
     <div class="haft">
       <p class="a-paar gross" aria-hidden="true"><span>für Sie</span><span><em>für Ihn</em></span></p>
       <figure class="a-karte">
-        <Image src={kopf} alt="Frau in zartrosa Spitzen-BH und heller Leinenhose sitzt vor einer terrakottafarbenen Wand und blickt nachdenklich zur Seite" widths={[640, 800, 960, 1440, 1966]} sizes="100vw" quality={72} loading="eager" fetchpriority="high" />
+        {/* Zwei Auftaktbilder im Wechsel: Bei jedem Laden zeigt die Seite das nächste (Wunsch Nicolas, 14. Dez. 26).
+            Das Skript im Kopf von Seite.astro setzt data-kopf am Wurzelelement. Ohne Skript steht immer das erste Bild. */}
+        <Image class="a-bild a-bild-1" src={kopf} alt="Frau in zartrosa Spitzen-BH und heller Leinenhose sitzt vor einer terrakottafarbenen Wand und blickt nachdenklich zur Seite" widths={[640, 800, 960, 1440, 1966]} sizes="100vw" quality={72} loading="eager" fetchpriority="high" />
+        <Image class="a-bild a-bild-2" src={kopf2} alt="Frau in zartrosa Spitzen-BH und Slip streift vor einer rosa Wand eine Jeansjacke über einem weissen Hemd ab" widths={[640, 800, 960, 1440, 1966]} sizes="100vw" quality={72} loading="lazy" />
+        <span class="a-marke" role="img" aria-label="Marie Jo"></span>
       </figure>
       <div class="a-text">
         <p class="etikett status" data-zeiten={JSON.stringify(zeitenMinuten)}><i aria-hidden="true"></i><span>Dienstag bis Samstag für dich da</span></p>
