@@ -31,7 +31,7 @@ const eintraege = await Promise.all(
     <span class="logo" role="img" aria-label={betrieb.name}></span>
     <button class="k-menue" type="button" data-menue-zu>Schliessen</button>
   </div>
-  <nav class="m-seiten" aria-label="Seiten">
+  <nav class:list={['m-seiten', { lang: eintraege.filter((e) => !e.unter).length > 4 }]} aria-label="Seiten">
     <ul>
       {
         eintraege.map((seite) => (

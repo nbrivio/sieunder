@@ -1,0 +1,68 @@
+---
+// Sortiments- und Anlassseiten aus inhalt/sortiment.json, etwa /dessous/, /herren/ oder /valentinstag/, dazu die Übersicht /sortiment/.
+// Aufbau nach der SEO-Anleitung: eigene h1, Kapitel, geführte Marken mit Verweis auf /marken/, Besuch planen, Brotkrumen.
+import '../stile/unterseite.css';
+import Seite from '../layouts/Seite.astro';
+import Betont from '../components/Betont.astro';
+import Unterkopf from '../components/Unterkopf.astro';
+import BesuchBand from '../components/BesuchBand.astro';
+import Entwurf from '../components/Entwurf.astro';
+import SortimentUebersicht from '../components/SortimentUebersicht.astro';
+import { sortiment, markenFuer, zielVon, uebersichtSichtbar } from '../inhalt/sortiment.js';
+import { entwurf } from '../inhalt/sichtbar.js';
+import { pfad } from '../inhalt/pfad.js';
+
+export function getStaticPaths() {
+  return [
+    ...sortiment.map((s) => ({ params: { seite: s.schluessel }, props: { s } })),
+    // Die Übersicht gibt es erst, wenn sie und mindestens ein Sortiment freigegeben sind.
+    ...(uebersichtSichtbar ? [{ params: { seite: 'sortiment' }, props: { s: null } }] : []),
+  ];
+}
+
+const { s } = Astro.props;
+const bilder = import.meta.glob('../assets/bilder/**/*.jpg', { eager: true });
+const bild = s && Object.entries(bilder).find(([name]) => name.endsWith(`/bilder/${s.bild}`))?.[1].default;
+if (s && !bild) throw new Error(`Bild fehlt: src/assets/bilder/${s.bild}`);
+
+// Verweise nur auf Seiten, die es in diesem Bau gibt. Ein Entwurf verweist sonst auf der richtigen Adresse ins Leere.
+const vorhanden = new Set(['/marken/', '/ueber-uns/', '/beratung/brustprothesen/', ...sortiment.map(zielVon)]);
+const markenListe = s ? markenFuer(s) : [];
+const brotkrumen = s ? [...(uebersichtSichtbar && !s.anlass ? [['Sortiment', '/sortiment/']] : []), [s.name, zielVon(s)]] : [];
+---
+
+{!s && <SortimentUebersicht />}
+{
+  s && (
+    <Seite art="CollectionPage" titel={s.seitentitel} beschreibung={s.beschreibung} pfad={brotkrumen}>
+      <Unterkopf titel={s.titel} lead={s.lead} bild={bild} alt={s.alt} />
+      {s.teile.map((teil, i) => (
+        <section class:list={['u-teil', { leinen: i % 2 === 0 }]} aria-labelledby={`t-${i}`}>
+          <h2 id={`t-${i}`} class="gross"><Betont text={teil.titel} /></h2>
+          <div class="u-inhalt">
+            <Entwurf wann={i === 0 && entwurf(s)} />
+            {teil.text.map((absatz) => <p>{absatz}</p>)}
+            {teil.verweis && vorhanden.has(teil.verweis.ziel) && <p><a href={pfad(teil.verweis.ziel)}>{teil.verweis.text}</a></p>}
+          </div>
+        </section>
+      ))}
+      {markenListe.length > 0 && (
+        <section class="u-teil" aria-labelledby="t-marken">
+          <h2 id="t-marken" class="etikett">Marken bei uns</h2>
+          <div class="u-inhalt">
+            <ul class="liste-gross">{markenListe.map((name) => <li>{name}</li>)}</ul>
+            <p class="alle"><a href={pfad('/marken/')}>Alle Marken ansehen</a></p>
+          </div>
+        </section>
+      )}
+      {/* «Besuch planen» mit Telefon, Route und Lageplan. */}
+      <BesuchBand />
+    </Seite>
+  )
+}
+
+<style>
+  .alle {
+    margin-top: 24px;
+  }
+</style>

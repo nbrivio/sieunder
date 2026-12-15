@@ -7,11 +7,25 @@ import BesuchBand from '../../components/BesuchBand.astro';
 import { betrieb, telefonZiel, telefonAnzeige } from '../../inhalt/betrieb.js';
 import { seiten } from '../../inhalt/seiten.js';
 import { start } from '../../inhalt/start.js';
+import Entwurf from '../../components/Entwurf.astro';
+import { ausbau } from '../../inhalt/ausbau.js';
+import { sichtbar, entwurf } from '../../inhalt/sichtbar.js';
 
 const s = seiten.brust;
+// Ausbau nach der SEO-Anleitung (Ablauf, Dauer, Diskretion, Marken, Fragen, Termin), sobald freigegeben.
+const mehr = ausbau.brustprothesen;
+const ausgebaut = sichtbar(mehr);
+const daten = ausgebaut
+  ? [
+      {
+        '@type': 'FAQPage',
+        mainEntity: mehr.fragen.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })),
+      },
+    ]
+  : [];
 ---
 
-<Seite thema="brustprothesen" titel={s.seitentitel} beschreibung={s.beschreibung} pfad={[['Brustprothesen', '/beratung/brustprothesen/']]}>
+<Seite thema="brustprothesen" daten={daten} titel={s.seitentitel} beschreibung={s.beschreibung} pfad={[['Brustprothesen', '/beratung/brustprothesen/']]}>
   <Unterkopf titel={s.titel} />
   <section class="u-teil rose" aria-labelledby="t-frage">
     <h2 id="t-frage" class="gross"><Betont text={start.brust.satz} /></h2>
@@ -31,5 +45,50 @@ const s = seiten.brust;
       {s.mehr.map((absatz) => <p>{absatz}</p>)}
     </div>
   </section>
+  {ausgebaut && mehr.teile.map((teil, i) => (
+    <section class:list={['u-teil', { leinen: i % 2 === 1 }]} aria-labelledby={`t-ablauf-${i}`}>
+      <h2 id={`t-ablauf-${i}`} class="gross"><Betont text={teil.titel} /></h2>
+      <div class="u-inhalt">
+        <Entwurf wann={i === 0 && entwurf(mehr)} />
+        {teil.text.map((absatz) => <p>{absatz}</p>)}
+      </div>
+    </section>
+  ))}
+  {ausgebaut && (
+    <section class:list={['u-teil', { leinen: mehr.teile.length % 2 === 1 }]} aria-labelledby="t-fragen">
+      <h2 id="t-fragen" class="gross"><Betont text={mehr.fragenTitel} /></h2>
+      <div class="u-inhalt">
+        <dl class="fragen">
+          {mehr.fragen.map((f) => (<div><dt>{f.frage}</dt><dd>{f.antwort}</dd></div>))}
+        </dl>
+      </div>
+    </section>
+  )}
+  {ausgebaut && (
+    <section class="u-teil rose" aria-labelledby="t-termin">
+      <h2 id="t-termin" class="gross"><Betont text={mehr.terminTitel} /></h2>
+      <div class="u-inhalt">
+        <p>{mehr.terminText}</p>
+        <div class="wege">
+          <a class="knopf" href={telefonZiel}>{telefonAnzeige}</a>
+          <a href={`mailto:${betrieb.email}`}>{betrieb.email}</a>
+        </div>
+      </div>
+    </section>
+  )}
   <BesuchBand />
 </Seite>
+
+<style>
+  .fragen {
+    display: grid;
+    gap: 24px;
+  }
+  .fragen dt {
+    font-weight: 600;
+  }
+  .fragen dd {
+    margin-top: 6px;
+    max-width: 36em;
+  }
+</style>

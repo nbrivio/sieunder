@@ -13,6 +13,7 @@ import { betrieb, zeitenDaten, ferienDaten } from '../inhalt/betrieb.js';
 import { marken } from '../inhalt/marken.js';
 import { istLive } from '../inhalt/stufe.js';
 import { pfad } from '../inhalt/pfad.js';
+import { einzugsgebiet } from '../inhalt/ausbau.js';
 
 // «art» ist der Seitentyp für die strukturierten Daten, etwa AboutPage oder CollectionPage.
 // «thema» ist die Kennung dessen, wovon die Seite handelt (Standard: der Laden).
@@ -27,6 +28,11 @@ const adresse = new URL(Astro.url.pathname, Astro.site).href;
 const anfang = new URL(pfad('/'), Astro.site).href;
 const vorschau = new URL(pfad('/vorschau.jpg'), Astro.site).href;
 const finden = istLive && !intern;
+// Einzugsgebiet: Amriswil und die Orte rundherum, aus denen Kundinnen und Kunden kommen. Keine eigenen Ortsseiten.
+const gebiet = [
+  ...einzugsgebiet.orte.map((name) => ({ '@type': 'City', name })),
+  { '@type': 'AdministrativeArea', name: einzugsgebiet.region },
+];
 
 // Ein Block je Seite, dieselbe Kennung für dieselbe Sache auf allen Seiten.
 const graph = {
@@ -59,6 +65,7 @@ const graph = {
       },
       geo: { '@type': 'GeoCoordinates', latitude: betrieb.geo.breite, longitude: betrieb.geo.laenge },
       hasMap: betrieb.googleKarte,
+      areaServed: gebiet,
       openingHoursSpecification: zeitenDaten,
       ...(ferienDaten.length && { specialOpeningHoursSpecification: ferienDaten }),
       sameAs: [betrieb.instagram, betrieb.facebook],
@@ -93,7 +100,7 @@ const graph = {
       url: new URL(pfad('/beratung/brustprothesen/'), Astro.site).href,
       brand: { '@type': 'Brand', name: 'Anita' },
       provider: { '@id': `${anfang}#betrieb` },
-      areaServed: { '@type': 'City', name: betrieb.ort },
+      areaServed: gebiet,
     },
     {
       '@type': 'WebSite',

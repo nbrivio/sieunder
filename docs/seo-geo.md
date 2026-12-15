@@ -86,3 +86,21 @@ Geprüft am 4. Dez. 26: Die Sitemap von Squarespace führt fünf Adressen (`/hom
 7. **Prüfen:** `https://www.sieunder-dessous.ch/geschaeft`, `/brustprothesen1`, `/home`, `/cart`, `http://sieunder-dessous.ch` aufrufen, alle müssen auf der neuen Seite landen. Mail an info@ senden und empfangen.
 8. **Search Console:** Domain-Property über DNS, Sitemap `https://www.sieunder-dessous.ch/sitemap-index.xml` einreichen, die vier alten Adressen mit «URL prüfen» anstossen. Bing Webmaster Tools aus der Search Console übernehmen.
 9. **Erst jetzt Squarespace kündigen.** Die Weiterleitungen bleiben mindestens ein Jahr bestehen.
+
+## SEO-Anleitung vom 15. Dez. 26 (Search Console)
+
+| Nr. | Massnahme | Stand |
+| --- | --- | --- |
+| M1 | Weiterleitungsseiten ohne `noindex` | Umgesetzt: eigene Seiten (`src/pages/[...alt].astro`) mit Meta-Refresh und Canonical aufs Ziel, nicht in der Sitemap. Die Umstellungsprüfung meldet `noindex` auf Weiterleitungen. Nach dem Livegang in der Search Console «Fehlerbehebung überprüfen» starten |
+| M2 | Favicon als Dateien | Umgesetzt: `favicon.ico` (48 px), `favicon.png` (96 px), `favicon.svg`, `apple-touch-icon.png`. Erzeugt mit `npm run favicon` |
+| M3 | Valentinstag | Entwurf unter `/valentinstag/` (`inhalt/sortiment.json`). Das Hinweisband kann mit `ziel` darauf verweisen, sobald das Ferienband abgelaufen ist |
+| M4 | Schreibweise | War schon einheitlich «Sie&Er Dessous» (Konstante `betrieb.name`, Prüfung im Seiten-Gate), Varianten nur in `alternateName` |
+| M5 | Sortimentsseiten | Entwürfe für Dessous, Für Ihn, Nachtwäsche, Bademode, Strümpfe, grosse Grössen, Gutscheine und die Übersicht `/sortiment/`. Menü und Fuss erhalten «Sortiment», sobald die Übersicht freigegeben ist |
+| M6 | Marken ausbauen | Entwurf: Markentexte in `inhalt/ausbau.json`, als Karten auf der Seite Marken und in der `ItemList`. Texte für 14 von 24 Marken, der Rest braucht Angaben aus dem Laden |
+| M7 | Brustprothesen vertiefen | Entwurf: Ablauf, Zeit und Diskretion, Marken, häufige Fragen (mit `FAQPage`), Termin oben und unten. Fachlich durch Sandra zu prüfen |
+| M8 | Messung | Entfällt (Entscheid Nicolas, 15. Dez. 26: keine Messung, nur Search Console) |
+| M9 | Hosting mit Edge-Regeln | Entfällt: Die Seite bleibt auf GitHub Pages (Entscheid Nicolas). Echte 301, eigene Kopfzeilen und längere Cache-Zeiten sind dort nicht möglich |
+| M11 | Einzugsgebiet | `areaServed` (Amriswil, Romanshorn, Arbon, Bischofszell, Weinfelden, Oberthurgau) in den strukturierten Daten. Abschnitt Anfahrt als Entwurf auf Über uns |
+| M12 | SVG auslagern | Umgesetzt: Gruss (`/gruss-1.svg`, `/gruss-2.svg`) und Gebäude des Lageplans (`/lageplan-bauten.svg`) als Dateien. Jede Seite wiegt 16 bis 31 kB statt 120 bis 146 kB. Das Seiten-Gate lässt höchstens 40 kB zu |
+| M15 | Ladezeit in der Pipeline | Bestand schon für die Startseite, jetzt auch für eine Unterseite. Der Bau schlägt fehl bei grösstem Element über 2,5 s oder Layoutsprung über 0,1 |
+| M16 | Bing und Bild-Sitemap | Bild-Sitemap umgesetzt (Bilder des Hauptteils je Seite in `sitemap-0.xml`). Bing Webmaster Tools: Konto und Sitemap reicht Nicolas ein |

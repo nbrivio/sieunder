@@ -1,0 +1,86 @@
+{
+ "_hinweis": "Vorschläge, die bestehende Seiten erweitern. Jeder Teil erscheint auf www.sieunder-dessous.ch erst mit \"freigegeben\": true, vorher nur auf der Testadresse. Fachliche Angaben bitte von Sandra und Denise prüfen lassen.",
+ "markentexte": {
+  "freigegeben": false,
+  "titel": "Unsere Marken im *Detail*",
+  "texte": {
+   "Marie Jo": "Belgische Dessousmarke mit feiner Spitze, klaren Schnitten und vielen Farben. Bei uns als Dessous und als Bademode.",
+   "Mey": "Tagwäsche aus Deutschland, bekannt für weiche Stoffe und eine Passform, die den ganzen Tag hält. Für Sie und als Mey Men für Ihn.",
+   "Anita": "Spezialistin für BHs mit Halt, auch in grossen Cupgrössen, und für Wäsche nach einer Brustoperation. Bei uns ausserdem als Bademode.",
+   "Amoena": "Brustprothesen, Spezial-BHs und Bademode für die Zeit nach einer Brustoperation. Dazu beraten wir in Einzelterminen am Montag.",
+   "Hanro": "Traditionsmarke mit Wurzeln in der Schweiz, bekannt für feine Tagwäsche, Nachtwäsche und Homewear aus edlen Materialien. Für Sie und für Ihn.",
+   "Simone Pérèle": "Pariser Dessoushaus, seit Jahrzehnten bekannt für französische Spitze und raffinierte BHs.",
+   "PrimaDonna": "BHs und Bademode für grosse Cupgrössen, mit viel Halt und trotzdem verspielt. Bei uns als Bademode.",
+   "Hom": "Französische Herrenmarke für Unterwäsche, Pyjamas und Homewear, mit klaren Schnitten und bequemen Stoffen.",
+   "Olaf Benz": "Herrenwäsche mit modischem Anspruch, von Pants bis Body.",
+   "Zeybra": "Unterwäsche für Männer, sportlich geschnitten und bequem.",
+   "LingaDore": "Dessous mit kräftigen Farben und Mustern, verspielt und modisch.",
+   "Lidea": "Bademode mit guter Passform: Badeanzüge, Bikinis und Strandmode.",
+   "Charmline": "Badeanzüge und Bikinis mit formenden Schnitten, auch für grössere Grössen.",
+   "Nuria Ferrer": "Bademode aus Spanien mit lebendigen Farben und Mustern."
+  }
+ },
+ "anfahrt": {
+  "freigegeben": false,
+  "titel": "So findest du *uns*",
+  "text": [
+   "Unser Laden liegt an der Bahnhofstrasse 6 in Amriswil, gleich beim Marktplatz. Vom Bahnhof Amriswil sind es rund 500 Meter, zu Fuss also nur wenige Minuten die Bahnhofstrasse entlang.",
+   "Mit dem Auto findest du Parkplätze in der blauen Zone in der Nähe. Denk an die Parkscheibe.",
+   "Zu uns kommen Kundinnen und Kunden aus dem ganzen Oberthurgau, aus Romanshorn, Arbon, Bischofszell und Weinfelden. Mit dem Zug ist Amriswil von Romanshorn und Weinfelden aus schnell erreicht."
+  ],
+  "gebiet": [
+   "Amriswil",
+   "Romanshorn",
+   "Arbon",
+   "Bischofszell",
+   "Weinfelden"
+  ],
+  "region": "Oberthurgau"
+ },
+ "brustprothesen": {
+  "freigegeben": false,
+  "teile": [
+   {
+    "titel": "So läuft die *Beratung*",
+    "text": [
+     "Die Beratung findet am Montag statt, wenn der Laden für alle anderen geschlossen ist. So bist du ungestört, und wir haben Zeit nur für dich.",
+     "Wir beginnen mit einem Gespräch: wie es dir geht, was du brauchst und was dir wichtig ist. Danach suchen wir gemeinsam die passende Prothese und den BH dazu und probieren in Ruhe, bis sich beides richtig anfühlt."
+    ]
+   },
+   {
+    "titel": "Zeit und *Diskretion*",
+    "text": [
+     "Für einen ersten Termin planen wir genug Zeit ein, meist rund eine Stunde. Du musst nichts vorbereiten. Wenn du magst, bring eine vertraute Person mit.",
+     "Alles, was du uns erzählst, bleibt bei uns. Die Anprobe findet in einer geschlossenen Kabine statt."
+    ]
+   },
+   {
+    "titel": "Marken für die Zeit *danach*",
+    "text": [
+     "Wir führen Brustprothesen, Spezial-BHs, Dessous und Bademode von Anita und Amoena. Viele Modelle sehen aus wie ganz normale Wäsche, mit eingenähten Taschen für die Prothese."
+    ]
+   }
+  ],
+  "fragenTitel": "Häufige *Fragen*",
+  "fragen": [
+   {
+    "frage": "Wann ist der richtige Zeitpunkt für eine Brustprothese?",
+    "antwort": "Das hängt von der Operation und der Heilung ab. Viele Frauen tragen zuerst eine leichte Erstversorgung und später eine dauerhafte Prothese. Sprich mit deiner Ärztin oder deinem Arzt, und ruf uns an, dann planen wir den Termin gemeinsam."
+   },
+   {
+    "frage": "Brauche ich eine ärztliche Verordnung?",
+    "antwort": "Für die Abrechnung mit der Versicherung meist ja. Bring sie zum Termin mit, wenn du eine hast. Wir sagen dir gern am Telefon, was du sonst noch brauchst."
+   },
+   {
+    "frage": "Wer bezahlt die Prothese?",
+    "antwort": "In der Schweiz gibt es dafür unter bestimmten Voraussetzungen Beiträge der Versicherungen. Wir erklären dir im Termin, wie das für dich aussieht."
+   },
+   {
+    "frage": "Wie melde ich mich an?",
+    "antwort": "Ruf uns an oder schreib uns eine E-Mail. Wir vereinbaren einen Montagstermin, der für dich passt."
+   }
+  ],
+  "terminTitel": "Termin *vereinbaren*",
+  "terminText": "Ruf uns an oder schreib uns. Wir finden einen Montag, der für dich passt."
+ }
+}

@@ -8,6 +8,9 @@ import BesuchBand from '../components/BesuchBand.astro';
 import { seiten } from '../inhalt/seiten.js';
 import { start } from '../inhalt/start.js';
 import { istLive } from '../inhalt/stufe.js';
+import Entwurf from '../components/Entwurf.astro';
+import { ausbau } from '../inhalt/ausbau.js';
+import { sichtbar, entwurf } from '../inhalt/sichtbar.js';
 import laden1 from '../assets/bilder/laden-1.jpg';
 import laden2 from '../assets/bilder/laden-2.jpg';
 
@@ -33,5 +36,14 @@ const portraetHinweis = istLive ? undefined : start.menschen.bildHinweis;
     </div>
     <figure class="u-ganz u-bild"><Image src={laden2} alt="Sitzecke im Laden mit Bistrotisch, Spiegel und Wäsche an der Wand" widths={[640, 960, 1500]} sizes="100vw" quality={72} /></figure>
   </section>
+  {sichtbar(ausbau.anfahrt) && (
+    <section class="u-teil leinen" aria-labelledby="t-anfahrt">
+      <h2 id="t-anfahrt" class="gross"><Betont text={ausbau.anfahrt.titel} /></h2>
+      <div class="u-inhalt">
+        <Entwurf wann={entwurf(ausbau.anfahrt)} />
+        {ausbau.anfahrt.text.map((absatz) => <p>{absatz}</p>)}
+      </div>
+    </section>
+  )}
   <BesuchBand />
 </Seite>

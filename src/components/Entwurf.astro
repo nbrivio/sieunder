@@ -1,0 +1,19 @@
+---
+// Kleiner Vermerk auf der Testadresse: Dieser Teil ist ein Vorschlag und wartet auf die Freigabe.
+// Auf der richtigen Adresse erscheinen Entwürfe gar nicht (siehe src/inhalt/sichtbar.js), der Vermerk also auch nicht.
+const { wann = true } = Astro.props;
+---
+
+{wann && <p class="entwurf">Entwurf, wartet auf Freigabe</p>}
+
+<style>
+  .entwurf {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 10px;
+    border: 1px dashed currentColor;
+    border-radius: 999px;
+    font-size: var(--fs-klein);
+    letter-spacing: 0.04em;
+  }
+</style>
