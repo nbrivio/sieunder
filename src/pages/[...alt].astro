@@ -1,0 +1,28 @@
+---
+// Weiterleitungen für die Adressen der bisherigen Seite (siehe src/inhalt/weiterleitungen.js).
+// GitHub Pages kann nicht mit 301 umleiten, deshalb eine kleine Seite mit Meta-Refresh und Canonical aufs Ziel.
+// Bewusst ohne «noindex»: Google soll die Seite als Weiterleitung werten und Rang und Verweise ans Ziel weitergeben.
+// Die Seiten stehen nicht in der Sitemap (Filter in astro.config.mjs).
+import { weiterleitungen } from '../inhalt/weiterleitungen.js';
+import { pfad } from '../inhalt/pfad.js';
+
+export function getStaticPaths() {
+  return Object.entries(weiterleitungen).map(([von, nach]) => ({ params: { alt: von.replace(/^\/|\/$/g, '') }, props: { nach } }));
+}
+
+const ziel = pfad(Astro.props.nach);
+const kanon = new URL(ziel, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <title>Weiterleitung</title>
+    <meta http-equiv="refresh" content={`0;url=${ziel}`} />
+    <link rel="canonical" href={kanon} />
+  </head>
+  <body>
+    <a href={ziel}>Weiter zur Seite</a>
+  </body>
+</html>

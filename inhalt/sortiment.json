@@ -1,0 +1,273 @@
+{
+ "_hinweis": "Entwürfe für neue Seiten. Texte sind Vorschläge und brauchen die Freigabe von Sandra und Denise. Erst mit \"freigegeben\": true erscheint eine Seite auf www.sieunder-dessous.ch, vorher nur auf der Testadresse.",
+ "uebersicht": {
+  "freigegeben": false,
+  "seitentitel": "Sortiment: Dessous, Wäsche und Bademode in Amriswil",
+  "beschreibung": "Dessous, Wäsche für Ihn, Nachtwäsche, Bademode, Strümpfe und grosse Grössen: das Sortiment von Sie&Er Dessous in Amriswil im Überblick.",
+  "titel": "Unser *Sortiment*",
+  "lead": "Für Sie und für Ihn, für den Tag, die Nacht und den Sommer. Alles zum Anfassen bei uns im Laden."
+ },
+ "seiten": [
+  {
+   "schluessel": "dessous",
+   "freigegeben": false,
+   "name": "Dessous",
+   "seitentitel": "Dessous und BHs in Amriswil, mit Beratung",
+   "beschreibung": "Dessous, BHs und Wäsche für jeden Tag bei Sie&Er Dessous in Amriswil: persönliche Beratung zu Passform und Grösse, im Laden an der Bahnhofstrasse.",
+   "titel": "Dessous, die *sitzen*",
+   "lead": "Ein guter BH fällt nicht auf. Du spürst nur, dass alles am richtigen Platz ist. Dafür nehmen wir uns Zeit.",
+   "bild": "marken/simone-perele.jpg",
+   "alt": "Frau in einem beerenfarbenen Spitzen-BH vor einem goldfarbenen Vorhang",
+   "marken": {
+    "welt": "sie"
+   },
+   "teile": [
+    {
+     "titel": "Für jeden *Tag*",
+     "text": [
+      "Bei uns findest du Dessous für den Alltag und für besondere Momente: BHs mit und ohne Bügel, Bralettes, Bodys, Slips, Hipster und Strings, aus Baumwolle, Mikrofaser, Seide oder feiner Spitze. Wir führen Marken, die wir seit Jahren kennen und deren Passform wir einschätzen können.",
+      "Viele Formen gibt es in mehreren Farben und in einer grossen Spanne an Unterbrust- und Cupgrössen. Was dir gefällt, findest du oft auch passend als Set."
+     ]
+    },
+    {
+     "titel": "Beratung zur *Passform*",
+     "text": [
+      "Viele Frauen tragen eine Grösse, die nicht ganz stimmt. Oft sitzt das Unterbrustband zu locker oder der Cup ist zu klein. Wir messen nicht nur, wir schauen gemeinsam, wie ein Modell an dir sitzt, und probieren so lange, bis es passt.",
+      "Du musst nichts mitbringen und dich nicht anmelden. Wenn du dir besonders viel Zeit wünschst, ruf uns kurz an, dann planen wir sie ein."
+     ]
+    },
+    {
+     "titel": "Zum Anfassen im *Laden*",
+     "text": [
+      "Unsere Dessous gibt es nicht online, sondern bei uns im Laden an der Bahnhofstrasse 6 in Amriswil. So kannst du alles anfassen, anprobieren und vergleichen, in Ruhe und mit jemandem an deiner Seite, der dir ehrlich sagt, was passt."
+     ]
+    }
+   ]
+  },
+  {
+   "schluessel": "herren",
+   "freigegeben": false,
+   "name": "Für Ihn",
+   "seitentitel": "Unterwäsche für Herren in Amriswil",
+   "beschreibung": "Unterwäsche, Pyjamas und Homewear für Männer bei Sie&Er Dessous in Amriswil: Hom, Mey, Hanro, Zeybra und Olaf Benz, mit Beratung im Laden.",
+   "titel": "Wäsche für *Ihn*",
+   "lead": "Gute Wäsche ist auch Männersache. Bei uns findest du sie, ohne lange zu suchen.",
+   "bild": "marken/hom.jpg",
+   "alt": "Mann in schwarzen Boxershorts lehnt an einer grauen Wand",
+   "marken": {
+    "welt": "er"
+   },
+   "teile": [
+    {
+     "titel": "Was dich *erwartet*",
+     "text": [
+      "Slips, Pants und Boxershorts, Unterhemden, Pyjamas und Homewear für Männer: aus weicher Baumwolle, Modal, Mikrofaser oder Seide. Vom bequemen Basic für jeden Tag bis zum Stück, das etwas Besonderes ist.",
+      "Gefragt ist bei uns auch Unterwäsche aus Seide: leicht, angenehm auf der Haut und überraschend alltagstauglich."
+     ]
+    },
+    {
+     "titel": "Beratung ohne *Umwege*",
+     "text": [
+      "Viele Männer kaufen seit Jahren dieselbe Grösse und denselben Schnitt. Wir zeigen dir gern, was es sonst noch gibt, und helfen dir, die richtige Grösse zu finden. Ohne Verkaufsdruck, dafür mit einer ehrlichen Meinung."
+     ]
+    },
+    {
+     "titel": "Auch als *Geschenk*",
+     "text": [
+      "Du suchst etwas für deinen Partner, deinen Vater oder einen Freund? Sag uns, was er gern trägt, wir helfen dir bei der Auswahl. Und wenn du unsicher bist, gibt es einen Gutschein."
+     ],
+     "verweis": {
+      "text": "Mehr zu Gutscheinen",
+      "ziel": "/gutscheine/"
+     }
+    }
+   ]
+  },
+  {
+   "schluessel": "nachtwaesche",
+   "freigegeben": false,
+   "name": "Nachtwäsche",
+   "seitentitel": "Pyjamas, Nachtwäsche und Homewear in Amriswil",
+   "beschreibung": "Schöne Pyjamas, Nachthemden und Homewear für Damen und Herren bei Sie&Er Dessous in Amriswil. Weiche Stoffe, gute Schnitte und Beratung im Laden.",
+   "titel": "Für die *Nacht*",
+   "lead": "Wie du in der Nacht schläfst, beginnt mit dem, was du trägst.",
+   "bild": "marken/hanro.jpg",
+   "alt": "Frau in einem dunklen Pyjama aus Jersey sitzt auf einem Stuhl vor einem hellen Vorhang",
+   "marken": {
+    "namen": [
+     "Hanro",
+     "Mey",
+     "Short Stories",
+     "Hom"
+    ]
+   },
+   "teile": [
+    {
+     "titel": "Pyjamas und *Nachthemden*",
+     "text": [
+      "Bei uns findest du Pyjamas lang und kurz, Nachthemden, Negligés und Kimonos, für Damen wie für Herren. Aus Baumwolle und Jersey für jeden Tag, aus Modal für alle, die es besonders weich mögen, und aus Satin oder Seide für besondere Nächte.",
+      "Viele Modelle gibt es in mehreren Grössen und Farben, manche als Oberteil und Hose zum Kombinieren."
+     ]
+    },
+    {
+     "titel": "Homewear zum *Einkuscheln*",
+     "text": [
+      "Für die Stunden dazwischen: weiche Hosen, Shirts und Jacken, in denen du dich zu Hause wohlfühlst und trotzdem gut angezogen bist. Homewear ist bei uns nicht das, was übrig bleibt, sondern ein eigenes Kapitel."
+     ]
+    },
+    {
+     "titel": "Fühlen statt *klicken*",
+     "text": [
+      "Ob ein Stoff angenehm ist, merkst du erst, wenn du ihn in der Hand hast. Darum gibt es unsere Nachtwäsche nur im Laden. Wir zeigen dir gern, was neu ist, und beraten dich auch, wenn du ein Geschenk suchst."
+     ]
+    }
+   ]
+  },
+  {
+   "schluessel": "bademode",
+   "freigegeben": false,
+   "name": "Bademode",
+   "seitentitel": "Bademode, Badeanzüge und Bikinis in Amriswil",
+   "beschreibung": "Badeanzüge, Bikinis und Strandmode von Lidea, Anita, Marie Jo, PrimaDonna und weiteren Marken bei Sie&Er Dessous in Amriswil, mit Beratung.",
+   "titel": "Bereit für den *Sommer*",
+   "lead": "Ein Badeanzug, der sitzt, macht den Kopf frei für das, was zählt: Sonne, Wasser und eine gute Zeit.",
+   "bild": "marken/lidea.jpg",
+   "alt": "Frau in einem weissen Strandkleid aus Häkelstoff geht am Meer entlang",
+   "marken": {
+    "welt": "bad"
+   },
+   "teile": [
+    {
+     "titel": "Bademode mit *Halt*",
+     "text": [
+      "Bei uns findest du Badeanzüge, Bikinis und Tankinis, auch mit Bügel und in grossen Cupgrössen, dazu Strandkleider und Tücher. Viele Modelle sind wie ein guter BH gebaut: Sie stützen, formen und bleiben dort, wo sie hingehören."
+     ]
+    },
+    {
+     "titel": "Anprobieren mit *Zeit*",
+     "text": [
+      "Bademode kauft man nicht nebenbei. Nimm dir Zeit, probier in Ruhe, und frag uns, wenn du unsicher bist. Wir kennen die Schnitte und sagen dir ehrlich, was dir steht.",
+      "Die neue Bademode trifft jeweils im Frühling ein. Die grösste Auswahl hast du deshalb früh in der Saison."
+     ]
+    },
+    {
+     "titel": "Nach einer *Brustoperation*",
+     "text": [
+      "Auch nach einer Brustoperation musst du auf schöne Bademode nicht verzichten. Es gibt Modelle mit eingenähten Taschen für eine Prothese, die von aussen niemand erkennt."
+     ],
+     "verweis": {
+      "text": "Zur Beratung für Brustprothesen",
+      "ziel": "/beratung/brustprothesen/"
+     }
+    }
+   ]
+  },
+  {
+   "schluessel": "struempfe",
+   "freigegeben": false,
+   "name": "Strümpfe und Strapse",
+   "seitentitel": "Strümpfe, Strapse und Strumpfhalter in Amriswil",
+   "beschreibung": "Strapsgürtel, Strumpfhalter und Strümpfe passend zu deinen Dessous bei Sie&Er Dessous in Amriswil. Im Laden anprobieren und beraten lassen.",
+   "titel": "Das gewisse *Extra*",
+   "lead": "Manchmal ist es ein kleines Detail, das ein Set vollständig macht.",
+   "bild": "marken/lingadore.jpg",
+   "alt": "Frau in dunkelgrünen Dessous lehnt in einer hellen Küche an einem Fenster",
+   "marken": {
+    "namen": [
+     "Marie Jo",
+     "Simone Pérèle",
+     "LingaDore"
+    ]
+   },
+   "teile": [
+    {
+     "titel": "Strapse und *Strumpfhalter*",
+     "text": [
+      "Viele unserer Dessous-Serien gibt es mit passendem Strapsgürtel. So wird aus BH und Slip ein vollständiges Set, für einen besonderen Abend oder einfach, weil es dir gefällt. Dazu findest du bei uns Strümpfe zum Befestigen und halterlose Strümpfe."
+     ]
+    },
+    {
+     "titel": "Was zu dir *passt*",
+     "text": [
+      "Ein Strapsgürtel soll halten, ohne einzuschneiden. Wir helfen dir, die richtige Grösse zu finden, und zeigen dir, wie Gürtel und Strümpfe so sitzen, dass alles den ganzen Abend hält."
+     ]
+    },
+    {
+     "titel": "Diskret *beraten*",
+     "text": [
+      "Du musst nichts erklären. Komm vorbei, schau dich um, und frag, wenn du magst. Bei uns kaufst du in Ruhe ein."
+     ]
+    }
+   ]
+  },
+  {
+   "schluessel": "grosse-groessen",
+   "freigegeben": false,
+   "name": "Grosse Grössen",
+   "seitentitel": "Dessous und BHs in grossen Grössen in Amriswil",
+   "beschreibung": "BHs, Dessous und Bademode in grossen Cup- und Unterbrustgrössen bei Sie&Er Dessous in Amriswil: Anita, PrimaDonna, Marie Jo und mehr, mit Beratung.",
+   "titel": "Jede Grösse verdient *Schönes*",
+   "lead": "Grosse Cups und schöne Dessous schliessen sich nicht aus. Bei uns findest du beides.",
+   "bild": "marken/anita.jpg",
+   "alt": "Frau mit grauem Haar in grauem BH und Slip sitzt auf einem Hocker vor einem rosa Vorhang",
+   "marken": {
+    "namen": [
+     "Anita",
+     "PrimaDonna",
+     "Marie Jo"
+    ]
+   },
+   "teile": [
+    {
+     "titel": "BHs mit *Halt*",
+     "text": [
+      "Wir führen BHs in grossen Cup- und Unterbrustgrössen, mit Bügel und ohne, als Minimizer, Schalen-BH oder Sport-BH. Marken wie Anita, PrimaDonna und Marie Jo verbinden guten Halt mit feiner Spitze und schönen Farben."
+     ]
+    },
+    {
+     "titel": "Die Passform *zählt*",
+     "text": [
+      "Gerade bei grossen Grössen macht die richtige Passform den grössten Unterschied: für den Rücken, die Schultern und dafür, wie du dich den ganzen Tag fühlst. Wir messen, probieren mit dir verschiedene Schnitte und nehmen uns Zeit, bis es sitzt."
+     ]
+    },
+    {
+     "titel": "Auch für Bad und *Nacht*",
+     "text": [
+      "Passend dazu gibt es Badeanzüge und Bikinis mit Bügel und Cupgrössen sowie Nachtwäsche, die nicht spannt. Frag uns einfach, was es in deiner Grösse gibt."
+     ]
+    }
+   ]
+  },
+  {
+   "schluessel": "gutscheine",
+   "freigegeben": false,
+   "name": "Gutscheine",
+   "seitentitel": "Geschenkgutscheine für Dessous in Amriswil",
+   "beschreibung": "Ein Gutschein von Sie&Er Dessous in Amriswil: für Dessous, Wäsche, Nachtwäsche oder Bademode, mit Beratung. Erhältlich im Laden an der Bahnhofstrasse.",
+   "titel": "Schenk ein *Gefühl*",
+   "lead": "Wer Wäsche schenkt, muss die Grösse kennen. Wer einen Gutschein schenkt, nicht.",
+   "bild": "laden-2.jpg",
+   "alt": "Sitzecke im Laden mit Bistrotisch, Spiegel und Wäsche an der Wand",
+   "teile": [
+    {
+     "titel": "So *funktioniert* es",
+     "text": [
+      "Unsere Gutscheine bekommst du bei uns im Laden, mit einem Betrag deiner Wahl und schön verpackt. Eingelöst werden sie ebenfalls bei uns im Laden, für alles aus unserem Sortiment: Dessous, Wäsche, Nachtwäsche, Homewear und Bademode, für Sie und für Ihn."
+     ]
+    },
+    {
+     "titel": "Mit Beratung *dazu*",
+     "text": [
+      "Wer einen Gutschein einlöst, bekommt mehr als ein Stück Wäsche: Wir nehmen uns Zeit, beraten zur Passform und helfen bei der Auswahl. So wird aus dem Geschenk etwas, das wirklich passt."
+     ]
+    },
+    {
+     "titel": "Für jeden *Anlass*",
+     "text": [
+      "Zum Geburtstag, zu Weihnachten, zum Valentinstag oder einfach so. Ruf uns an, wenn du Fragen zum Gutschein hast."
+     ]
+    }
+   ]
+  }
+ ]
+}

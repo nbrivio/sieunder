@@ -1,0 +1,57 @@
+---
+// Übersicht der Sortimente unter /sortiment/. Gebaut von src/pages/[seite].astro, sobald sie und mindestens ein Sortiment freigegeben sind.
+import '../stile/unterseite.css';
+import Seite from '../layouts/Seite.astro';
+import Betont from '../components/Betont.astro';
+import Unterkopf from '../components/Unterkopf.astro';
+import BesuchBand from '../components/BesuchBand.astro';
+import Entwurf from '../components/Entwurf.astro';
+import { uebersicht as u, sortimente, zielVon } from '../inhalt/sortiment.js';
+import { entwurf } from '../inhalt/sichtbar.js';
+import { pfad } from '../inhalt/pfad.js';
+import laden1 from '../assets/bilder/laden-1.jpg';
+
+const daten = [
+  {
+    '@type': 'ItemList',
+    name: 'Sortiment von Sie&Er Dessous in Amriswil',
+    itemListElement: sortimente.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: new URL(pfad(zielVon(s)), Astro.site).href })),
+  },
+];
+---
+
+<Seite art="CollectionPage" daten={daten} titel={u.seitentitel} beschreibung={u.beschreibung} pfad={[['Sortiment', '/sortiment/']]}>
+  <Unterkopf titel={u.titel} lead={u.lead} bild={laden1} alt="Blick durch den Laden: Präsentationstisch mit Dessous, Kommoden und Wäsche an den Wänden" />
+  <section class="u-teil leinen" aria-labelledby="t-alle">
+    <h2 id="t-alle" class="etikett">Was du bei uns findest</h2>
+    <div class="u-inhalt">
+      <Entwurf wann={entwurf(u)} />
+      <ul class="sortiment">
+        {sortimente.map((s) => (
+          <li>
+            <a href={pfad(zielVon(s))}>{s.name}</a>
+            <p>{s.lead}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <BesuchBand />
+</Seite>
+
+<style>
+  .sortiment {
+    display: grid;
+    gap: 28px;
+  }
+  .sortiment a {
+    font-family: var(--se-font-titel);
+    font-size: clamp(30px, 3.6vw, 52px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .sortiment p {
+    margin-top: 6px;
+  }
+</style>

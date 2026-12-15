@@ -4,6 +4,7 @@ import Handschrift from './Handschrift.astro';
 import { betrieb, route, telefonZiel, telefonAnzeige, zeitenZeilen } from '../inhalt/betrieb.js';
 import { start } from '../inhalt/start.js';
 import { pfad } from '../inhalt/pfad.js';
+import { uebersichtSichtbar } from '../inhalt/sortiment.js';
 ---
 
 <footer id="besuch" class="fuss">
@@ -45,6 +46,7 @@ import { pfad } from '../inhalt/pfad.js';
     </div>
   </div>
   <nav class="klein" aria-label="Weitere Seiten">
+    {uebersichtSichtbar && <a href={pfad('/sortiment/')}>Sortiment</a>}
     <a href={pfad('/marken/')}>Marken</a>
     <a href={pfad('/ueber-uns/')}>Über uns</a>
     <a href={pfad('/beratung/brustprothesen/')}>Brustprothesen</a>

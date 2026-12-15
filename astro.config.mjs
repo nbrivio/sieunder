@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync } from 'node:fs';
+import { copyFileSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import sitemap from '@astrojs/sitemap';
@@ -25,7 +25,8 @@ const quellen = {
 };
 function geaendert(adresse) {
   const pfad = new URL(adresse).pathname.slice(base.replace(/\/$/, '').length) || '/';
-  const dateien = quellen[pfad];
+  // Sortiments- und Anlassseiten entstehen alle aus inhalt/sortiment.json.
+  const dateien = quellen[pfad] ?? ['inhalt/sortiment.json', 'inhalt/marken.json', 'src/pages/[seite].astro'];
   if (!dateien) return undefined;
   try {
     return execFileSync('git', ['log', '-1', '--format=%cI', '--', ...dateien], { encoding: 'utf8' }).trim() || undefined;
@@ -34,20 +35,35 @@ function geaendert(adresse) {
   }
 }
 
+// Bild-Sitemap: Zu jeder Seite die Bilder aus ihrem Hauptteil, damit die Bildersuche sie der Seite zuordnet.
+// Gelesen aus der gebauten Seite, so stimmt die Liste immer mit dem überein, was wirklich dort steht.
+function bilderInSitemap(ordner) {
+  const datei = `${ordner}sitemap-0.xml`;
+  if (!existsSync(datei)) return;
+  const xml = readFileSync(datei, 'utf8').replace(/<url><loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g, (eintrag, loc, rest) => {
+    const pfad = new URL(loc).pathname.slice(base.replace(/\/$/, '').length);
+    const html = `${ordner}${pfad.replace(/^\//, '')}index.html`;
+    if (!existsSync(html)) return eintrag;
+    const text = readFileSync(html, 'utf8');
+    const haupt = text.slice(text.indexOf('<main'), text.indexOf('</main>'));
+    const bilder = [...new Set([...haupt.matchAll(/<img\s[^>]*?src="([^"]+\.(?:webp|jpe?g|png|avif))"/g)].map((m) => new URL(m[1].replaceAll('&amp;', '&'), loc).href))];
+    const zusatz = bilder.map((url) => `<image:image><image:loc>${url}</image:loc></image:image>`).join('');
+    return `<url><loc>${loc}</loc>${rest}${zusatz}</url>`;
+  });
+  writeFileSync(datei, xml);
+}
+
 export default defineConfig({
   site,
   base,
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  redirects: Object.fromEntries(
-    Object.entries(weiterleitungen).map(([von, nach]) => [von, `${base.replace(/\/$/, '')}${nach}`]),
-  ),
   markdown: { syntaxHighlight: false },
   integrations: [
     sitemap({
-      // Interne Arbeitsseiten gehören nicht in die Sitemap.
-      filter: (seite) => !seite.includes('/grundlagen/'),
+      // Interne Arbeitsseiten und Weiterleitungen der bisherigen Adressen gehören nicht in die Sitemap.
+      filter: (seite) => !seite.includes('/grundlagen/') && !Object.keys(weiterleitungen).some((alt) => seite.endsWith(`${alt}/`)),
       serialize: (eintrag) => ({ ...eintrag, lastmod: geaendert(eintrag.url) }),
     }),
     {
@@ -56,6 +72,7 @@ export default defineConfig({
       hooks: {
         'astro:build:done': ({ dir }) => {
           const ordner = fileURLToPath(dir);
+          bilderInSitemap(ordner);
           copyFileSync(`${ordner}sitemap-index.xml`, `${ordner}sitemap.xml`);
         },
       },
@@ -63,13 +80,15 @@ export default defineConfig({
   ],
   security: {
     // GitHub Pages erlaubt keine eigenen Server-Kopfzeilen, deshalb als Meta-Angabe.
-    // Stile und Skripte werden beim Bau mit Prüfsummen eingetragen. Die Seite spricht mit keinem Server.
+    // Stile und Skripte werden beim Bau mit Prüfsummen eingetragen. Die Seite spricht mit keinem fremden Server.
     csp: {
       directives: [
         "default-src 'none'",
         "img-src 'self' data:",
         "font-src 'self'",
         "media-src 'self'",
+        // Nur für den handgeschriebenen Gruss: bewegung.js holt seine Linien von der eigenen Adresse.
+        "connect-src 'self'",
         "manifest-src 'self'",
         "base-uri 'self'",
         "form-action 'none'",

@@ -4,13 +4,14 @@
 // Ein Klick öffnet die Routenplanung. Ohne Bewegung steht das Blatt vollständig da.
 import { betrieb, route } from '../inhalt/betrieb.js';
 import { karte } from '../inhalt/karte.js';
+import { blatt } from '../inhalt/lageplan.js';
+import { pfad } from '../inhalt/pfad.js';
 
 const [bx, by] = karte.bahnhof;
 const meter = Math.round(Math.hypot(bx, by) / 50) * 50;
 const text = `Lageplan: ${betrieb.name} an der ${betrieb.strasse}, rund ${meter} Meter vom Bahnhof ${betrieb.ort}, der Marktplatz liegt gleich um die Ecke. Route planen`;
 const wege = (art) => karte.wege.filter((weg) => weg.art === art);
-// Blatt: 720 auf 720 Meter, der Laden liegt unterhalb der Mitte.
-const B = { x: -320, y: -510, s: 720 };
+const B = blatt;
 ---
 
 <figure class="plan">
@@ -31,8 +32,9 @@ const B = { x: -320, y: -510, s: 720 };
           {karte.gleise.map((gleis) => <polyline class="gleis" points={gleis} />)}
           {karte.gleise.map((gleis) => <polyline class="schwelle" points={gleis} />)}
         </g>
+        {/* Die Grundrisse kommen als Bild (src/pages/lageplan-bauten.svg.js), damit sie nicht jede Seite schwer machen. */}
         <g class="bauten">
-          {karte.bauten.map((form) => <polygon points={form} />)}
+          <image href={pfad('/lageplan-bauten.svg')} x={B.x} y={B.y} width={B.s} height={B.s} />
         </g>
         {wege('weg-zu-uns').map((weg) => <polyline class="faden spur" points={weg.punkte} pathLength="1" />)}
         <g class="ort">
@@ -72,7 +74,6 @@ const B = { x: -320, y: -510, s: 720 };
     --blatt: color-mix(in srgb, var(--se-rose) 35%, #fff);
     --strich: color-mix(in srgb, var(--se-espresso) 34%, var(--blatt));
     --strich-fein: color-mix(in srgb, var(--se-espresso) 17%, var(--blatt));
-    --bau: color-mix(in srgb, var(--se-espresso) 12%, var(--blatt));
     --terra: color-mix(in srgb, var(--se-koralle) 78%, var(--se-espresso));
     width: min(100%, 600px);
   }
@@ -120,9 +121,6 @@ const B = { x: -320, y: -510, s: 720 };
     stroke-width: 5;
     stroke-dasharray: 1 9;
     stroke-linecap: butt;
-  }
-  .bauten polygon {
-    fill: var(--bau);
   }
   .faden {
     stroke: var(--terra);

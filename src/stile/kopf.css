@@ -267,6 +267,13 @@ html.karte-quer .menue {
 html.karte-quer .m-seiten a {
   font-size: clamp(40px, min(7.6vw, 10.4svh), 112px);
 }
+/* Mit fünf Hauptzeilen (Sortiment dazu) rücken die Namen enger, damit Angaben und Gruss darunter Platz behalten. */
+html.karte-quer .m-seiten.lang a {
+  font-size: clamp(36px, min(6.6vw, 8.6svh), 100px);
+}
+html.karte-hoch .m-seiten.lang a {
+  font-size: clamp(34px, min(13.5vw, 7svh), 86px);
+}
 html.karte-quer .m-wege a {
   padding: 6px 0;
 }
