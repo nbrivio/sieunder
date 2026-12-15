@@ -22,6 +22,9 @@ for (const alt of bisherigeAdressen) {
   const html = await readFile(datei, 'utf8');
   const ziel = html.match(/http-equiv="refresh" content="0;url=([^"]+)"/)?.[1];
   if (!ziel) continue;
+  // Mit noindex wertet Google die Adresse als ausgeschlossen statt als Weiterleitung, und Rang und Verweise gehen verloren.
+  if (/<meta name="robots" content="[^"]*noindex/.test(html)) b.melde(alt, 'Weiterleitung trägt noindex');
+  if (!html.includes(`<link rel="canonical" href="`)) b.melde(alt, 'Weiterleitung ohne Canonical aufs Ziel');
   if (!ziel.startsWith(`${unterpfad}/`)) b.melde(alt, `Weiterleitung zeigt ausserhalb der Seite: ${ziel}`);
   else if (!(await vorhanden(seitenDatei(ziel.slice(unterpfad.length))))) b.melde(alt, `Weiterleitungsziel fehlt: ${ziel}`);
   if (weiterleitungen[alt] === undefined) b.melde(alt, 'Weiterleitung ohne Eintrag in weiterleitungen.js');

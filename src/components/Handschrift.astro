@@ -1,7 +1,11 @@
 ---
-// Der Gruss in erfundener Schreibschrift. Mit Bewegung schreibt er sich Zeichen für Zeichen, sobald er ins Bild kommt.
+// Der Gruss in erfundener Schreibschrift. Er steht als Bild in der Seite (Datei aus src/pages/gruss-[nr].svg.js),
+// so wiegt jede Seite rund 100 kB weniger. Mit Bewegung holt bewegung.js die Linien in die Seite,
+// und der Gruss schreibt sich Zeichen für Zeichen, sobald er ins Bild kommt.
 import handschrift from '../inhalt/handschrift.json';
 import { start } from '../inhalt/start.js';
+import { pfad } from '../inhalt/pfad.js';
+import { masse } from '../inhalt/gruss.js';
 
 const erwartet = [start.gruss.zeile, start.gruss.namen];
 if (handschrift.zeilen.some((zeile, i) => zeile.text !== erwartet[i])) {
@@ -11,11 +15,10 @@ if (handschrift.zeilen.some((zeile, i) => zeile.text !== erwartet[i])) {
 
 <p class="hand" data-hand>
   {
-    handschrift.zeilen.map((zeile, i) => (
-      <svg class={i === 0 ? 'eins' : 'zwei'} viewBox={zeile.rahmen} role="img" aria-label={zeile.text}>
-        {zeile.pfade.map((d) => <path d={d} pathLength="1" />)}
-      </svg>
-    ))
+    handschrift.zeilen.map((zeile, i) => {
+      const { breite, hoehe } = masse(zeile);
+      return <img class={i === 0 ? 'eins' : 'zwei'} src={pfad(`/gruss-${i + 1}.svg`)} alt={zeile.text} width={breite} height={hoehe} loading="lazy" decoding="async" />;
+    })
   }
 </p>
 
@@ -30,21 +33,23 @@ if (handschrift.zeilen.some((zeile, i) => zeile.text !== erwartet[i])) {
     transform: rotate(-3deg);
     transform-origin: left center;
   }
-  svg {
+  /* Die Linien kommen erst im Browser dazu und tragen deshalb keine Astro-Kennung: Stile darum global unter .hand. */
+  .hand :global(img),
+  .hand :global(svg) {
     display: block;
     width: 100%;
     height: auto;
     overflow: visible;
   }
-  .zwei {
+  .hand :global(.zwei) {
     width: 62%;
     margin-left: 34%;
   }
-  path {
+  .hand :global(path) {
     fill: currentColor;
   }
   /* Mit Bewegung: erst unsichtbar, dann zeichnet sich die Linie und füllt sich. Das Skript setzt die Reihenfolge. */
-  :global(.bewegt) .hand path {
+  :global(.bewegt) .hand :global(path) {
     fill: transparent;
     stroke: currentColor;
     stroke-width: 1.1;
@@ -52,7 +57,7 @@ if (handschrift.zeilen.some((zeile, i) => zeile.text !== erwartet[i])) {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
   }
-  :global(.bewegt) .hand.schreibt path {
+  :global(.bewegt) .hand.schreibt :global(path) {
     animation:
       strich 0.5s ease-out forwards,
       fuellen 0.35s ease-out forwards;

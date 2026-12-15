@@ -40,14 +40,11 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  redirects: Object.fromEntries(
-    Object.entries(weiterleitungen).map(([von, nach]) => [von, `${base.replace(/\/$/, '')}${nach}`]),
-  ),
   markdown: { syntaxHighlight: false },
   integrations: [
     sitemap({
-      // Interne Arbeitsseiten gehören nicht in die Sitemap.
-      filter: (seite) => !seite.includes('/grundlagen/'),
+      // Interne Arbeitsseiten und Weiterleitungen der bisherigen Adressen gehören nicht in die Sitemap.
+      filter: (seite) => !seite.includes('/grundlagen/') && !Object.keys(weiterleitungen).some((alt) => seite.endsWith(`${alt}/`)),
       serialize: (eintrag) => ({ ...eintrag, lastmod: geaendert(eintrag.url) }),
     }),
     {
@@ -63,13 +60,15 @@ export default defineConfig({
   ],
   security: {
     // GitHub Pages erlaubt keine eigenen Server-Kopfzeilen, deshalb als Meta-Angabe.
-    // Stile und Skripte werden beim Bau mit Prüfsummen eingetragen. Die Seite spricht mit keinem Server.
+    // Stile und Skripte werden beim Bau mit Prüfsummen eingetragen. Die Seite spricht mit keinem fremden Server.
     csp: {
       directives: [
         "default-src 'none'",
         "img-src 'self' data:",
         "font-src 'self'",
         "media-src 'self'",
+        // Nur für den handgeschriebenen Gruss: bewegung.js holt seine Linien von der eigenen Adresse.
+        "connect-src 'self'",
         "manifest-src 'self'",
         "base-uri 'self'",
         "form-action 'none'",

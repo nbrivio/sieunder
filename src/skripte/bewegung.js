@@ -129,8 +129,41 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
   // Der Gruss im Fuss schreibt sich einmal, sobald er ins Bild kommt.
   // Dasselbe gilt für den Lageplan: Seine Strassen zeichnen sich der Reihe nach.
+  // Der Gruss steht als Bild in der Seite. Kurz bevor er ins Bild kommt, holen wir seine Linien in die Seite,
+  // damit sich jedes Zeichen einzeln zeichnen kann. Schlägt das fehl, bleibt einfach das Bild stehen.
+  const linienHolen = async (hand) => {
+    const bilder = [...hand.querySelectorAll('img')];
+    const svgs = await Promise.all(
+      bilder.map(async (bild) => {
+        const antwort = await fetch(bild.currentSrc || bild.src);
+        if (!antwort.ok) throw new Error(antwort.statusText);
+        const svg = new DOMParser().parseFromString(await antwort.text(), 'image/svg+xml').documentElement;
+        if (svg.nodeName !== 'svg') throw new Error('kein SVG');
+        svg.removeAttribute('width');
+        svg.removeAttribute('height');
+        svg.setAttribute('class', bild.className);
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', bild.alt);
+        svg.setAttribute('focusable', 'false');
+        return document.importNode(svg, true);
+      }),
+    );
+    bilder.forEach((bild, i) => bild.replaceWith(svgs[i]));
+    hand.querySelectorAll('path').forEach((pfad, i) => pfad.style.setProperty('--i', i));
+  };
+  for (const hand of document.querySelectorAll('[data-hand]')) {
+    new IntersectionObserver(
+      (eintraege, waechter) => {
+        if (!eintraege[0].isIntersecting) return;
+        waechter.disconnect();
+        linienHolen(hand).catch(() => {});
+      },
+      { rootMargin: '600px 0px' },
+    ).observe(hand);
+  }
+
   for (const hand of document.querySelectorAll('[data-hand], [data-karte]')) {
-    hand.querySelectorAll('path, .spur').forEach((pfad, i) => pfad.style.setProperty('--i', i));
+    hand.querySelectorAll('.spur').forEach((pfad, i) => pfad.style.setProperty('--i', i));
     new IntersectionObserver(
       (eintraege, waechter) => {
         if (!eintraege[0].isIntersecting) return;

@@ -27,6 +27,10 @@ for (const datei of seiten) {
     return tag ? attribut(tag, 'content') : undefined;
   };
 
+  // Gewicht: Grosse Zeichnungen gehören in eigene Dateien, die im Zwischenspeicher bleiben, nicht in jede Seite.
+  const groesse = Buffer.byteLength(html);
+  if (groesse > 40_000) b.melde(ort, `HTML wiegt ${Math.round(groesse / 1000)} kB, erlaubt sind 40 kB`);
+
   // Kopfangaben
   if (!/<html lang="de-CH">/.test(html)) b.melde(ort, 'lang="de-CH" fehlt');
   if (!/<title>[^<]{10,}<\/title>/.test(kopf)) b.melde(ort, 'Titel fehlt oder ist zu kurz');
