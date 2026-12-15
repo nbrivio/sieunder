@@ -93,7 +93,7 @@ Geprüft am 4. Dez. 26: Die Sitemap von Squarespace führt fünf Adressen (`/hom
 | --- | --- | --- |
 | M1 | Weiterleitungsseiten ohne `noindex` | Umgesetzt: eigene Seiten (`src/pages/[...alt].astro`) mit Meta-Refresh und Canonical aufs Ziel, nicht in der Sitemap. Die Umstellungsprüfung meldet `noindex` auf Weiterleitungen. Nach dem Livegang in der Search Console «Fehlerbehebung überprüfen» starten |
 | M2 | Favicon als Dateien | Umgesetzt: `favicon.ico` (48 px), `favicon.png` (96 px), `favicon.svg`, `apple-touch-icon.png`. Erzeugt mit `npm run favicon` |
-| M3 | Valentinstag | Entwurf unter `/valentinstag/` (`inhalt/sortiment.json`). Das Hinweisband kann mit `ziel` darauf verweisen, sobald das Ferienband abgelaufen ist |
+| M3 | Valentinstag | Nicht angelegt (Entscheid Nicolas, 15. Dez. 26). Seiten für Anlässe sind mit `"anlass": true` in `inhalt/sortiment.json` möglich, das Hinweisband kann mit `ziel` darauf verweisen |
 | M4 | Schreibweise | War schon einheitlich «Sie&Er Dessous» (Konstante `betrieb.name`, Prüfung im Seiten-Gate), Varianten nur in `alternateName` |
 | M5 | Sortimentsseiten | Entwürfe für Dessous, Für Ihn, Nachtwäsche, Bademode, Strümpfe, grosse Grössen, Gutscheine und die Übersicht `/sortiment/`. Menü und Fuss erhalten «Sortiment», sobald die Übersicht freigegeben ist |
 | M6 | Marken ausbauen | Entwurf: Markentexte in `inhalt/ausbau.json`, als Karten auf der Seite Marken und in der `ItemList`. Texte für 14 von 24 Marken, der Rest braucht Angaben aus dem Laden |

@@ -3,7 +3,7 @@ import roh from '../../inhalt/sortiment.json';
 import { marken, markenIn } from './marken.js';
 import { sichtbar } from './sichtbar.js';
 
-// Sortiments- und Anlassseiten (etwa /dessous/ oder /valentinstag/). Eine Seite je Eintrag, alle mit demselben Aufbau:
+// Sortiments- und Anlassseiten (etwa /dessous/ oder /gutscheine/). Eine Seite je Eintrag, alle mit demselben Aufbau:
 // Kopf mit Bild, Kapitel, geführte Marken, Besuch planen. Ohne Freigabe nur auf der Testadresse (siehe sichtbar.js).
 const titel = z.string().min(1).max(60).refine((t) => !/\.\*?$/.test(t), 'Titel enden ohne Punkt.');
 const kopf = { freigegeben: z.boolean(), seitentitel: z.string().min(10).max(60), beschreibung: z.string().min(50).max(160), titel, lead: z.string().min(10).max(200) };
@@ -13,7 +13,7 @@ const seite = z.object({
   ...kopf,
   schluessel: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string().min(1).max(30),
-  // Anlässe (Valentinstag) stehen nicht in der Übersicht der Sortimente, aber in Sitemap und llms.txt.
+  // Anlässe (etwa eine Saisonseite) stehen nicht in der Übersicht der Sortimente, aber in Sitemap und llms.txt.
   anlass: z.boolean().optional(),
   bild: z.string().regex(/^[a-z0-9/-]+\.jpg$/),
   alt: z.string().min(10),

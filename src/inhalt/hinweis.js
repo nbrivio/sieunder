@@ -14,7 +14,7 @@ const schema = z
     text: z.string(),
     von: tag.nullable(),
     bis: tag.nullable(),
-    // Freiwillig: interne Seite, auf die das Band verweist, etwa /valentinstag/.
+    // Freiwillig: interne Seite, auf die das Band verweist, etwa /gutscheine/.
     ziel: z.string().regex(/^\/([a-z0-9-]+\/)*$/, 'Interner Pfad mit Schrägstrich am Ende').optional(),
   })
   .refine((h) => h.text === '' || (h.von && h.bis), 'Ein Hinweis braucht «von» und «bis».')

@@ -268,62 +268,6 @@
      ]
     }
    ]
-  },
-  {
-   "schluessel": "valentinstag",
-   "freigegeben": false,
-   "name": "Valentinstag",
-   "anlass": true,
-   "seitentitel": "Valentinstag: Dessous als Geschenk in Amriswil",
-   "beschreibung": "Geschenkideen zum Valentinstag für Sie und Ihn: Dessous, Nachtwäsche und Gutscheine bei Sie&Er Dessous in Amriswil, mit Beratung für Schenkende.",
-   "titel": "Valentinstag *für zwei*",
-   "lead": "Am 14. Februar zählt, was von Herzen kommt. Und was gut sitzt.",
-   "bild": "marken/mey.jpg",
-   "alt": "Frau in bordeauxrotem BH und Slip sitzt auf einem Bett mit rotem Samtüberwurf",
-   "teile": [
-    {
-     "titel": "Geschenkideen für *Sie*",
-     "text": [
-      "Feine Dessous in Rot, Rosé oder klassischem Schwarz, ein Set aus Spitze, ein Pyjama aus Seide oder ein Kimono für gemütliche Abende. Wenn du die Grösse kennst, findest du bei uns schnell das Richtige. Wenn nicht, hilft dir ein Gutschein."
-     ],
-     "verweis": {
-      "text": "Mehr zu Dessous",
-      "ziel": "/dessous/"
-     }
-    },
-    {
-     "titel": "Geschenkideen für *Ihn*",
-     "text": [
-      "Unterwäsche aus Seide, ein guter Pyjama oder bequeme Homewear: Auch für Männer gibt es bei uns Geschenke, die man gern auspackt und noch lieber trägt."
-     ],
-     "verweis": {
-      "text": "Mehr zu Wäsche für Ihn",
-      "ziel": "/herren/"
-     }
-    },
-    {
-     "titel": "Beratung für *Schenkende*",
-     "text": [
-      "Du willst etwas schenken, bist aber unsicher bei Grösse oder Stil? Erzähl uns, was die Person gern trägt, oder bring ein Lieblingsstück als Vergleich mit. Wir helfen dir, etwas zu finden, das passt, und packen es dir gern schön ein."
-     ]
-    },
-    {
-     "titel": "Gutscheine zum *Valentinstag*",
-     "text": [
-      "Ein Gutschein lässt die Wahl offen und schenkt einen Besuch bei uns dazu, mit Zeit und Beratung. Du bekommst ihn im Laden, mit einem Betrag deiner Wahl."
-     ],
-     "verweis": {
-      "text": "Mehr zu Gutscheinen",
-      "ziel": "/gutscheine/"
-     }
-    },
-    {
-     "titel": "Vor dem *14. Februar*",
-     "text": [
-      "In den Tagen vor dem Valentinstag ist bei uns viel los. Komm am besten etwas früher, dann haben wir mehr Zeit für dich. Unsere Öffnungszeiten findest du unten auf dieser Seite."
-     ]
-    }
-   ]
   }
  ]
 }
