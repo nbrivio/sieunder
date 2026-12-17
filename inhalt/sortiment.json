@@ -265,7 +265,11 @@
      "titel": "Für jeden *Anlass*",
      "text": [
       "Zum Geburtstag, zu Weihnachten, zum Valentinstag oder einfach so. Ruf uns an, wenn du Fragen zum Gutschein hast."
-     ]
+     ],
+     "verweis": {
+      "text": "Geschenkideen nach Anlass",
+      "ziel": "/geschenkideen/"
+     }
     }
    ]
   }

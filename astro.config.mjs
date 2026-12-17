@@ -20,6 +20,7 @@ const quellen = {
   '/marken/': ['inhalt/seiten.json', 'inhalt/marken.json', 'src/pages/marken.astro'],
   '/ueber-uns/': ['inhalt/seiten.json', 'inhalt/start.json', 'src/pages/ueber-uns.astro'],
   '/beratung/brustprothesen/': ['inhalt/seiten.json', 'inhalt/start.json', 'src/pages/beratung/brustprothesen.astro'],
+  '/geschenkideen/': ['inhalt/geschenke.json', 'src/pages/geschenkideen/[...rest].astro'],
   '/impressum/': ['inhalt/seiten.json', 'inhalt/betrieb.json', 'src/pages/impressum.astro'],
   '/datenschutz/': ['inhalt/seiten.json', 'inhalt/betrieb.json', 'src/pages/datenschutz.astro'],
 };

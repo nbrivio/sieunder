@@ -8,6 +8,7 @@ import { sichtbar } from '../inhalt/sichtbar.js';
 import { start } from '../inhalt/start.js';
 import { seiten } from '../inhalt/seiten.js';
 import { pfad } from '../inhalt/pfad.js';
+import { geschenke, geschenkeSichtbar } from '../inhalt/geschenke.js';
 import { sortiment, sortimente, zielVon, uebersichtSichtbar, markenFuer } from '../inhalt/sortiment.js';
 
 const ohneSterne = (text) => text.replaceAll('*', '');
@@ -53,6 +54,17 @@ export function GET({ site }) {
     ...start.brust.punkte.map((p) => `- ${p.begriff}: ${p.text}`),
     ...seiten.brust.mehr.map((absatz) => `- ${absatz}`),
     '',
+    ...(geschenkeSichtbar
+      ? [
+          '## Geschenke für Partnerin und Partner',
+          '',
+          `- ${geschenke.lead}`,
+          ...geschenke.anlaesse.map((a) => `- ${a.name}: ${[a.sie && `für Sie ${a.sie}`, a.er && `für Ihn ${a.er}`].filter(Boolean).join('; ') || a.text}`),
+          `- Gutschein: ${geschenke.gutscheinText.join(' ')}`,
+          ...geschenke.fragen.map((f) => `- ${f.frage} ${f.antwort}`),
+          '',
+        ]
+      : []),
     '## Marken',
     '',
     ...welten.map((w) => `- ${w.titel}: ${markenIn(w.schluessel).join(', ')}`),
@@ -65,6 +77,7 @@ export function GET({ site }) {
     `- [Marken](${voll('/marken/')}): alle geführten Marken für Sie, für Ihn, & mehr und Bademode`,
     `- [Über uns](${voll('/ueber-uns/')}): wer berät und wie der Laden aussieht`,
     `- [Beratung für Brustprothesen](${voll('/beratung/brustprothesen/')}): Angebot, Termine am Montag, Ablauf`,
+    ...(geschenkeSichtbar ? [`- [Geschenkideen](${voll('/geschenkideen/')}): ${geschenke.beschreibung}`] : []),
     ...(uebersichtSichtbar ? [`- [Sortiment](${voll('/sortiment/')}): alle Sortimente im Überblick`] : []),
     ...sortiment.map((x) => `- [${x.name}](${voll(zielVon(x))}): ${x.beschreibung}`),
     `- [Impressum](${voll('/impressum/')})`,

@@ -1,0 +1,95 @@
+{
+  "_hinweis": "Seite /geschenkideen/: Geschenkideen für Partnerin und Partner nach Anlass, mit Gutschein und Fragen. Von der Startseite nur im Fuss verlinkt. Erst mit \"freigegeben\": true erscheint sie auf www.sieunder-dessous.ch.",
+  "freigegeben": true,
+  "seitentitel": "Geschenkideen für Partnerin und Partner in Amriswil",
+  "beschreibung": "Was schenke ich meiner Frau oder meinem Mann? Geschenkideen für Weihnachten, Ostern, Geburtstag und Ferien, mit Beratung bei Sie&Er Dessous in Amriswil.",
+  "titel": "Geschenkideen für *Partnerin und Partner*",
+  "lead": "Ein Geschenk, das man auf der Haut spürt, sagt mehr als viele Worte. Wir helfen dir, das Richtige zu finden, auch wenn du die Grösse nicht kennst.",
+  "bild": "nacht-1.jpg",
+  "alt": "Zwei Frauen in Nachtwäsche aus Satin, die eine im hellen Top mit Spitze, die andere im gemusterten Pyjama",
+  "anlaesseTitel": "Für jeden *Anlass*",
+  "anlaesseLead": "Ideen für Sie und für Ihn, nach Jahreszeit und Anlass. Alles bei uns im Laden zum Anfassen und Anschauen.",
+  "anlaesse": [
+    {
+      "name": "Weihnachten",
+      "text": "Für die ruhigen Tage zwischen den Jahren: ein weicher Pyjama, ein Kimono aus Satin oder Homewear, in der man den ganzen Morgen bleiben möchte. Wer es festlicher mag, schenkt ein feines Dessous-Set in Spitze. Komm, wenn du kannst, schon Anfang Dezember, dann hast du die grösste Auswahl und mehr Ruhe beim Aussuchen.",
+      "sie": "Pyjama oder Nachthemd aus Modal oder Seide, Dessous-Set in Spitze, Kimono",
+      "er": "Pyjama aus Baumwolle oder Seide, Homewear, feine Pants von Hom oder Hanro"
+    },
+    {
+      "name": "Ostern",
+      "text": "Der Frühling ist die Zeit für helle Farben und leichte Stoffe. Ein zartes Bralette, ein Set in Pastell oder ein leichter Pyjama für die ersten warmen Nächte sind schöne Begleiter zum Osterfrühstück.",
+      "sie": "Bralette oder Set in hellen Farben, leichter Pyjama, Nachthemd aus Baumwolle",
+      "er": "Leichte Homewear, Shirt und Pants aus Modal, kurzer Pyjama"
+    },
+    {
+      "name": "Geburtstag",
+      "text": "Zum Geburtstag darf es etwas Besonderes sein, das man sich selbst nicht kaufen würde. Erzähl uns, was sie oder er gern trägt, welche Farben und Stoffe. Wir zeigen dir, was dazu passt, und packen es schön ein.",
+      "sie": "Dessous einer Lieblingsmarke, Body, Seide für jeden Tag",
+      "er": "Unterwäsche aus Seide oder Modal, Pyjama, Homewear"
+    },
+    {
+      "name": "Jahrestag",
+      "text": "Für den Tag, der nur euch gehört: Dessous, die Gefühle zeigen, ein Negligé aus Seide oder ein Set, das ihr beide nicht so schnell vergesst. Diskret beraten und schön verpackt.",
+      "sie": "Dessous-Set mit Spitze, Negligé, Strapsgürtel passend zum Set",
+      "er": "Pants aus Seide, Pyjama aus Satin, etwas von Olaf Benz"
+    },
+    {
+      "name": "Sommerferien",
+      "text": "Vor den Sommerferien ist ein neuer Badeanzug oder Bikini ein Geschenk mit Vorfreude. Viele Modelle sind gebaut wie ein guter BH, mit Halt und auch in grossen Cupgrössen. Dazu passen ein Strandkleid und leichte Nachtwäsche für warme Nächte.",
+      "sie": "Badeanzug oder Bikini mit Halt, Strandkleid, leichtes Nachthemd",
+      "er": "Leichte Pants und Shirts aus Modal, kurzer Pyjama, leichte Homewear"
+    },
+    {
+      "name": "Winterferien",
+      "text": "Für Tage in den Bergen und Abende vor dem Kamin: warme, weiche Wäsche, die unter der Skijacke nicht aufträgt, und ein Pyjama, in dem man nach einem langen Tag im Schnee gern ankommt.",
+      "sie": "Feine wärmende Wäsche, weicher langer Pyjama, Homewear",
+      "er": "Wärmendes Unterhemd und Pants, langer Pyjama aus Jersey"
+    },
+    {
+      "name": "Einfach so",
+      "text": "Manchmal ist kein Anlass der schönste Anlass. Ein kleines Geschenk an einem gewöhnlichen Dienstag sagt: Ich denke an dich."
+    }
+  ],
+  "maennerTitel": "Du suchst ein Geschenk für *sie*",
+  "maennerText": [
+    "Viele Männer stehen etwas unsicher vor der Tür. Das musst du nicht. Komm einfach herein, erzähl uns, wen du beschenken möchtest, und wir suchen gemeinsam etwas aus. Ohne Verkaufsdruck und mit einer ehrlichen Meinung.",
+    "Hilfreich ist, wenn du weisst, was sie gern trägt: lieber verspielt oder schlicht, Spitze oder Baumwolle, welche Farben. Wenn du ein Stück kennst, das gut sitzt, schau dir das Etikett an oder bring die Grösse mit. Und wenn du sie gar nicht kennst, ist ein Gutschein die schönste Lösung."
+  ],
+  "gutscheinTitel": "Unsicher? Schenk einen *Gutschein*",
+  "gutscheinText": [
+    "Mit einem Gutschein schenkst du nicht nur ein Stück Wäsche, sondern auch eine Beratung dazu. Sie oder er sucht sich in Ruhe selbst aus, was gefällt und wirklich passt.",
+    "Unsere Gutscheine bekommst du bei uns im Laden, mit einem Betrag deiner Wahl und schön verpackt. Eingelöst werden sie ebenfalls im Laden, für alles aus unserem Sortiment."
+  ],
+  "fragenTitel": "Häufige *Fragen*",
+  "fragen": [
+    {
+      "frage": "Was schenke ich meiner Frau oder Freundin zu Weihnachten?",
+      "antwort": "Beliebt sind ein weicher Pyjama oder ein Nachthemd aus Modal oder Seide, ein Kimono, Homewear oder ein feines Dessous-Set in Spitze. Bei Sie&Er Dessous in Amriswil beraten wir dich persönlich und packen das Geschenk schön ein. Wenn du die Grösse nicht kennst, ist ein Gutschein die sichere Wahl."
+    },
+    {
+      "frage": "Was schenke ich meinem Mann oder Freund?",
+      "antwort": "Männer freuen sich über gute Unterwäsche aus Seide oder Modal, einen Pyjama oder Homewear für gemütliche Abende. Wir führen für Ihn unter anderem Hom, Mey, Hanro, Zeybra und Olaf Benz."
+    },
+    {
+      "frage": "Ich kenne die Grösse nicht. Was jetzt?",
+      "antwort": "Schau dir das Etikett eines Stücks an, das gut sitzt, oder erzähl uns, was sie oder er sonst trägt. Wir helfen dir, die passende Grösse einzuschätzen. Wenn du ganz unsicher bist, schenk einen Gutschein, dann kommt die Beratung gleich mit."
+    },
+    {
+      "frage": "Kann ich als Mann allein ein Geschenk für meine Partnerin aussuchen?",
+      "antwort": "Ja, gern. Viele Männer kaufen bei uns Geschenke. Wir nehmen uns Zeit, stellen ein paar Fragen und zeigen dir passende Modelle, ganz ohne Verkaufsdruck."
+    },
+    {
+      "frage": "Wie funktioniert ein Gutschein von Sie&Er Dessous?",
+      "antwort": "Gutscheine gibt es bei uns im Laden an der Bahnhofstrasse 6 in Amriswil, mit einem Betrag deiner Wahl und schön verpackt. Eingelöst werden sie ebenfalls im Laden, für Dessous, Wäsche, Nachtwäsche, Homewear und Bademode, für Sie und für Ihn."
+    },
+    {
+      "frage": "Wo finde ich in der Ostschweiz Dessous mit persönlicher Beratung?",
+      "antwort": "Sie&Er Dessous ist ein Fachgeschäft für Dessous und Wäsche in Amriswil im Kanton Thurgau, rund 500 Meter vom Bahnhof. Zu uns kommen Kundinnen und Kunden aus dem ganzen Oberthurgau, etwa aus Romanshorn, Arbon, Bischofszell und Weinfelden, und vom Bodensee."
+    },
+    {
+      "frage": "Gibt es die Geschenke auch online?",
+      "antwort": "Nein, wir haben keinen Onlineshop. Bei Wäsche zählt, wie sie sich anfühlt und wie sie sitzt. Darum gibt es alles bei uns im Laden, mit Beratung. Wenn du nicht vorbeikommen kannst, ruf uns an."
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+---
+// Geschenkideen für Partnerin und Partner, nach Anlass. Antwortet direkt auf Fragen, wie sie Menschen
+// Suchmaschinen und Assistenten stellen («Was schenke ich meiner Frau?»), mit Ort und Beratung.
+import '../../stile/unterseite.css';
+import Seite from '../../layouts/Seite.astro';
+import Betont from '../../components/Betont.astro';
+import Unterkopf from '../../components/Unterkopf.astro';
+import BesuchBand from '../../components/BesuchBand.astro';
+import Entwurf from '../../components/Entwurf.astro';
+import { betrieb, telefonZiel, telefonAnzeige } from '../../inhalt/betrieb.js';
+import { geschenke as g, geschenkeSichtbar } from '../../inhalt/geschenke.js';
+import { entwurf } from '../../inhalt/sichtbar.js';
+import { sortiment, zielVon } from '../../inhalt/sortiment.js';
+import { pfad } from '../../inhalt/pfad.js';
+
+export function getStaticPaths() {
+  return geschenkeSichtbar ? [{ params: { rest: undefined } }] : [];
+}
+
+const bilder = import.meta.glob('../../assets/bilder/**/*.jpg', { eager: true });
+const bild = Object.entries(bilder).find(([name]) => name.endsWith(`/bilder/${g.bild}`))?.[1].default;
+if (!bild) throw new Error(`Bild fehlt: src/assets/bilder/${g.bild}`);
+
+// Auf die Gutscheinseite nur verweisen, wenn es sie in diesem Bau gibt.
+const gutscheinSeite = sortiment.find((s) => s.schluessel === 'gutscheine');
+const daten = [
+  {
+    '@type': 'FAQPage',
+    mainEntity: g.fragen.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })),
+  },
+];
+---
+
+{/* Ohne Freigabe gibt es die Seite auf der richtigen Adresse nicht (getStaticPaths liefert dann nichts). */}
+<Seite titel={g.seitentitel} beschreibung={g.beschreibung} daten={daten} pfad={[['Geschenkideen', '/geschenkideen/']]}>
+  <Unterkopf titel={g.titel} lead={g.lead} bild={bild} alt={g.alt} />
+  <section class="u-teil leinen" aria-labelledby="t-anlaesse">
+    <h2 id="t-anlaesse" class="gross"><Betont text={g.anlaesseTitel} /></h2>
+    <div class="u-inhalt">
+      <Entwurf wann={entwurf(g)} />
+      <p>{g.anlaesseLead}</p>
+      <div class="anlaesse">
+        {g.anlaesse.map((a) => (
+          <article class="anlass">
+            <h3>{a.name}</h3>
+            <p>{a.text}</p>
+            {(a.sie || a.er) && (
+              <dl>
+                {a.sie && <div><dt>Für Sie</dt><dd>{a.sie}</dd></div>}
+                {a.er && <div><dt>Für Ihn</dt><dd>{a.er}</dd></div>}
+              </dl>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="u-teil" aria-labelledby="t-maenner">
+    <h2 id="t-maenner" class="gross"><Betont text={g.maennerTitel} /></h2>
+    <div class="u-inhalt">
+      {g.maennerText.map((absatz) => <p>{absatz}</p>)}
+    </div>
+  </section>
+  <section class="u-teil rose" aria-labelledby="t-gutschein">
+    <h2 id="t-gutschein" class="gross"><Betont text={g.gutscheinTitel} /></h2>
+    <div class="u-inhalt">
+      {g.gutscheinText.map((absatz) => <p>{absatz}</p>)}
+      <div class="wege">
+        <a class="knopf" href={telefonZiel}>{telefonAnzeige}</a>
+        {gutscheinSeite ? <a href={pfad(zielVon(gutscheinSeite))}>Mehr zu Gutscheinen</a> : <a href={`mailto:${betrieb.email}`}>{betrieb.email}</a>}
+      </div>
+    </div>
+  </section>
+  <section class="u-teil leinen geschenke" aria-labelledby="t-fragen">
+    <h2 id="t-fragen" class="gross"><Betont text={g.fragenTitel} /></h2>
+    <div class="u-inhalt">
+      <dl class="fragen">
+        {g.fragen.map((f) => (<div><dt>{f.frage}</dt><dd>{f.antwort}</dd></div>))}
+      </dl>
+    </div>
+  </section>
+  <BesuchBand />
+</Seite>
+
