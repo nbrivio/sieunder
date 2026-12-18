@@ -5,6 +5,7 @@ import { betrieb, route, telefonZiel, telefonAnzeige, zeitenZeilen } from '../in
 import { start } from '../inhalt/start.js';
 import { pfad } from '../inhalt/pfad.js';
 import { uebersichtSichtbar } from '../inhalt/sortiment.js';
+import { geschenkeSichtbar } from '../inhalt/geschenke.js';
 ---
 
 <footer id="besuch" class="fuss">
@@ -50,6 +51,7 @@ import { uebersichtSichtbar } from '../inhalt/sortiment.js';
     <a href={pfad('/marken/')}>Marken</a>
     <a href={pfad('/ueber-uns/')}>Über uns</a>
     <a href={pfad('/beratung/brustprothesen/')}>Brustprothesen</a>
+    {geschenkeSichtbar && <a href={pfad('/geschenkideen/')}>Geschenkideen</a>}
     <a href={pfad('/impressum/')}>Impressum</a>
     <a href={pfad('/datenschutz/')}>Datenschutz</a>
   </nav>

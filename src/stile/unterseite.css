@@ -211,3 +211,49 @@ h2.gross {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Geschenkideen: Anlässe und Fragen */
+.anlaesse {
+  display: grid;
+  gap: 36px;
+  margin-top: 32px;
+}
+.anlass {
+  padding-top: 20px;
+  border-top: 1px solid var(--se-linie);
+}
+.anlass h3 {
+  margin-bottom: 8px;
+  font-family: var(--se-font-titel);
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+.anlass dl {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+.anlass dl > div {
+  display: grid;
+  grid-template-columns: 5.5em 1fr;
+  gap: 12px;
+}
+.anlass dt {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.9;
+  text-transform: uppercase;
+}
+.geschenke .fragen {
+  display: grid;
+  gap: 24px;
+}
+.geschenke .fragen dt {
+  font-weight: 600;
+}
+.geschenke .fragen dd {
+  margin-top: 6px;
+  max-width: 36em;
+}
