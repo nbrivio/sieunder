@@ -1,6 +1,6 @@
 import { z } from 'astro/zod';
 import roh from '../../inhalt/seiten.json';
-import { istLive } from './stufe.js';
+import { istLive } from '../../kern/stufe.js';
 
 // Texte der Unterseiten. Jede hat einen eigenen Titel und eine eigene Beschreibung für Suchmaschinen.
 const titel = z.string().min(1).max(60).refine((t) => !/\.\*?$/.test(t), 'Titel enden ohne Punkt.');

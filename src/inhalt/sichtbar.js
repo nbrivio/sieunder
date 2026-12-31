@@ -1,4 +1,4 @@
-import { istLive } from './stufe.js';
+import { istLive } from '../../kern/stufe.js';
 
 // Neue Inhalte tragen ein eigenes «freigegeben». Auf der Testadresse erscheinen auch Entwürfe, damit Sandra und Denise
 // sie dort lesen können. Auf der richtigen Adresse erscheint nur, was freigegeben ist. Anders als bei seiten.json

@@ -1,5 +1,5 @@
 import { z } from 'astro/zod';
-import roh from '../../inhalt/betrieb.json';
+import { betrieb as angaben } from '../../kern/betrieb.js';
 import { heute, datumLesbar } from './datum.js';
 
 const uhr = z.string().regex(/^\d{2}:\d{2}$/, 'Uhrzeit als HH:MM');
@@ -7,18 +7,16 @@ const wochentag = z.enum(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'
 const tag = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Datum als JJJJ-MM-TT');
 
 // Eine Quelle für Name, Ort, Kontakt und Öffnungszeiten: Seite, Fuss und strukturierte Daten lesen hier.
-const schema = z.object({
-  name: z.string().min(1),
+// Name, Kurzbeschreibung, Person, E-Mail und Ort prüft der Kern. Hier steht, was diese Website zusätzlich verlangt.
+const schema = z.looseObject({
   firma: z.string().min(1),
   strasse: z.string().min(1),
   plz: z.string().regex(/^\d{4}$/),
-  ort: z.string().min(1),
   land: z.string().length(2),
   // Weitere Schreibweisen, unter denen der Laden anderswo geführt wird (Google-Profil, Facebook).
   weitereNamen: z.array(z.string().min(1)).default([]),
   // Lage des Ladens für Karten und Suchmaschinen.
   geo: z.object({ breite: z.number().min(45.8).max(47.9), laenge: z.number().min(5.9).max(10.5), hinweis: z.string().optional() }),
-  email: z.email(),
   telefon: z.string().regex(/^\+41 \d{2} \d{3} \d{2} \d{2}$/),
   instagram: z.url(),
   facebook: z.url(),
@@ -40,7 +38,7 @@ const schema = z.object({
   ferien: z.array(z.object({ von: tag, bis: tag }).refine((f) => f.von <= f.bis, '«von» liegt nach «bis».')).default([]),
 });
 
-export const betrieb = schema.parse(roh);
+export const betrieb = schema.parse(angaben);
 
 /** Telefonnummer für die Anzeige: geschützte Leerzeichen, damit sie nie umbricht. */
 export const telefonAnzeige = betrieb.telefon.replaceAll(' ', '\u00a0');

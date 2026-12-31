@@ -1,8 +1,9 @@
-// Misst die Startseite und eine Unterseite wie auf einem mittleren Handy mit gedrosseltem Netz, je dreimal.
-// Die Grenzen entsprechen der SEO-Anleitung: grösstes Element höchstens 2,5 s, Layoutsprung höchstens 0,1.
+// Misst die Seiten aus projekt.mjs («messen») wie auf einem mittleren Handy mit gedrosseltem Netz, je dreimal.
+// Grenzen nach den Core Web Vitals: grösstes Element höchstens 2,5 s, Layoutsprung höchstens 0,1.
 import { mkdir, writeFile } from 'node:fs/promises';
 import lighthouse from 'lighthouse';
 import { launch } from 'chrome-launcher';
+import { projekt } from '../projekt.mjs';
 import { bericht } from './dateien.mjs';
 import { starteServer } from './server.mjs';
 
@@ -12,8 +13,7 @@ const grenzen = {
   'total-blocking-time': [200, 'ms', 'blockierte Zeit'],
   'total-byte-weight': [1_000_000, 'Bytes', 'Seitengewicht'],
 };
-// Die Startseite ist die schwerste Seite, die Seite Brustprothesen steht für alle Unterseiten mit Kopfbild und Lageplan.
-const seiten = ['/', '/beratung/brustprothesen/'];
+const seiten = projekt.messen;
 
 const b = bericht('Ladezeit');
 const { adresse, schliessen } = await starteServer();

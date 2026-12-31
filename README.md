@@ -37,7 +37,9 @@ Die Texte der Startseite und der Unterseiten tragen `freigegeben`. Solange dort 
 ## Aufbau
 
 ```
+projekt.mjs    Alles, was diese Website von einer anderen unterscheidet: Adresse, Seiten, Weiterleitungen, Ausnahmen
 inhalt/        Inhalte (siehe oben)
+kern/          Gemeinsame Basis: Bau, Kopfangaben, Sitemap, Prüfungen. Hier nie von Hand ändern (siehe unten)
 src/assets/    Bilder, Schriften, Logo
 src/stile/     Token, Grundstile, Startseite
 src/skripte/   Scrollbewegung und Live-Status
@@ -45,29 +47,36 @@ src/layouts/   Seitengerüst mit Kopfangaben und strukturierten Daten
 src/components/ Kopf mit Menü, Fuss, Hinweisband, Handschrift
 src/pages/     Seiten
 src/inhalt/    Einlesen und Prüfen der Inhalte
-pruefungen/    Prüfungen vor jeder Veröffentlichung
+pruefungen/    Farbpaare, Ausnahmen und eigene Prüfungen dieser Website
 werkzeuge/     Hilfen, die nur bei Bedarf laufen (Handschrift)
 docs/          Stand, Audit der alten Seite, Entscheide, offene Punkte
 ```
+
+### Der Kern
+
+`kern/`, der Ablauf in `.github/workflows/seite.yml` und die Paketversionen kommen aus der gemeinsamen Basis (site-kit, Ordner `astro`) und liegen hier als vollständige Kopie. `kern/stand.json` hält Fassung und Prüfsummen fest. Änderungen gehören in die Basis und kommen mit `node astro/uebernehmen.mjs <dieser Ordner>` hierher. Von Hand geändert, lässt `pruefen:kern` den Bau scheitern.
+
+Eine neue Seite braucht einen Eintrag in `projekt.mjs` unter `seiten`. Die Seiten aus `inhalt/sortiment.json` kommen von selbst dazu.
 
 ## Prüfungen
 
 | Befehl | Prüft |
 | --- | --- |
+| `pruefen:kern` | Der Kern ist unverändert |
 | `pruefen:html` | Gültiges HTML |
-| `pruefen:gate` | Kopfangaben, eine `h1`, Überschriftenfolge, Alt-Texte, Bildmasse, tote Verweise, Schreibweise, strukturierte Daten, Sitemap |
+| `pruefen:gate` | Kopfangaben, Titel bis 60 Zeichen, eine `h1`, Überschriftenfolge, Alt-Texte, Bildmasse, tote Verweise, Schreibweise, strukturierte Daten, Sitemap, jede Seite in drei Klicks erreichbar |
 | `pruefen:umstellung` | Jede Adresse der alten Seite kommt an. Auf der richtigen Adresse zeigt alles auf `www.sieunder-dessous.ch` |
 | `pruefen:kontrast` | Farbpaare aus `pruefungen/kontrast.json` gegen ihre Schwelle |
 | `pruefen:vermerke` | Dateien, gebaute Seite und Commit-Texte auf Werkzeug-Vermerke |
 | `pruefen:abhaengigkeiten` | Bekannte Sicherheitslücken, mit begründeten und befristeten Ausnahmen |
-| `pruefen:browser` | Fünf Bildschirmbreiten in Chrome: kein Überlauf, keine Fehler, keine Abrufe nach aussen, WCAG 2.2 AA, Tastatur und Fokus. Dazu das Menü und jede Seite ohne JavaScript |
-| `pruefen:ladezeit` | Startseite wie auf einem mittleren Handy: grösstes Element unter 2,5 s, Layoutsprung unter 0,1, Gewicht unter 1 MB |
+| `pruefen:browser` | Fünf Bildschirmbreiten in Chrome: kein Überlauf, keine Fehler, keine Abrufe nach aussen, WCAG 2.2 AA, Tastatur und Fokus. Dazu das Menü, der Wechsel des Auftaktbilds und jede Seite ohne JavaScript |
+| `pruefen:ladezeit` | Startseite und Brustprothesen wie auf einem mittleren Handy: grösstes Element unter 2,5 s, Layoutsprung unter 0,1, Gewicht unter 1 MB |
 
 Hausregeln im Gate: kein ß, keine Gedankenstriche, Guillemets statt gerader Anführungszeichen, keine Platzhalter, Titel ohne Punkt am Schluss, Marke immer als «Sie&Er».
 
 ## Veröffentlichung
 
-Jeder Push auf `main` baut, prüft und veröffentlicht (`.github/workflows/seite.yml`). Schlägt eine Prüfung fehl, bleibt die bisherige Fassung online. Ein täglicher Neubau hält das Hinweisband aktuell.
+Jeder Push auf `main` baut, prüft und veröffentlicht (`.github/workflows/seite.yml`). Schlägt eine Prüfung fehl, bleibt die bisherige Fassung online. Ein täglicher Neubau hält das Hinweisband aktuell. Scheitert er, eröffnet der Ablauf eine Meldung im Repository und schliesst sie, sobald er wieder läuft.
 
 Einmalig in den Einstellungen des Repositorys:
 
@@ -75,13 +84,7 @@ Einmalig in den Einstellungen des Repositorys:
 2. **Branches**: `main` schützen, Änderungen nur über Pull Request mit bestandener Prüfung «Bauen und prüfen».
 3. **Security**: Dependabot-Meldungen und Sicherheitsupdates einschalten.
 
-Drei Variablen (Settings, Variables, Actions) steuern die Adresse. Ohne sie läuft die Testadresse.
-
-| Variable | Testadresse (Voreinstellung) | Nach dem Umzug |
-| --- | --- | --- |
-| `SITE_ADRESSE` | `https://<konto>.github.io` | `https://www.sieunder-dessous.ch` |
-| `SITE_PFAD` | `/sieunder` | `/` |
-| `SITE_STUFE` | `test` | `live` |
+Eine Variable (Settings, Variables, Actions) entscheidet über die Adresse: Mit `SITE_STUFE` = `live` läuft die Website auf der Hauptadresse aus `projekt.mjs`, ohne Unterpfad. Sonst gelten `SITE_ADRESSE` und `SITE_PFAD` für die Testadresse.
 
 In der Stufe `test` sperren `robots.txt` und die Seiten selbst alle Suchmaschinen.
 
