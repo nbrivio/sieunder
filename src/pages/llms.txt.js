@@ -1,7 +1,6 @@
 // Kurzfassung für Assistenten und KI-Suchen. Google braucht sie nicht (die Seiten selbst zählen), andere Dienste lesen sie zum Teil.
 // Alles stammt aus denselben Inhaltsdateien wie die Seiten, nichts wird hier neu behauptet.
 import { betrieb, zeitenZeilen, ferienZeilen } from '../inhalt/betrieb.js';
-import { karte } from '../inhalt/karte.js';
 import { marken, welten, markenIn } from '../inhalt/marken.js';
 import { ausbau, markenText } from '../inhalt/ausbau.js';
 import { sichtbar } from '../inhalt/sichtbar.js';
@@ -15,8 +14,6 @@ const ohneSterne = (text) => text.replaceAll('*', '');
 
 export function GET({ site }) {
   const voll = (ziel) => new URL(pfad(ziel), site).href;
-  const [bx, by] = karte.bahnhof;
-  const meter = Math.round(Math.hypot(bx, by) / 50) * 50;
   const team = betrieb.team.map((p) => (p.rolle ? `${p.name} (${p.rolle})` : p.name)).join(' und ');
   const zeilen = [
     `# ${betrieb.name}`,
@@ -27,7 +24,6 @@ export function GET({ site }) {
     '',
     `- Name: ${betrieb.name} (Firma: ${betrieb.firma})`,
     `- Adresse: ${betrieb.strasse}, ${betrieb.plz} ${betrieb.ort}, Schweiz`,
-    `- Lage: an der Bahnhofstrasse, rund ${meter} Meter vom Bahnhof ${betrieb.ort}, gleich beim Marktplatz`,
     `- Telefon: ${betrieb.telefon}`,
     `- E-Mail: ${betrieb.email}`,
     `- Beratung: ${team}`,

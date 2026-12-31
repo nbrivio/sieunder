@@ -64,3 +64,28 @@ jobs:
     steps:
       - id: ausliefern
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  melden:
+    name: Fehlschlag melden
+    needs: [pruefen, veroeffentlichen]
+    # Nur beim täglichen Neubau: Bei einem Push sieht man den Fehler sofort, nachts sonst niemand.
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Meldung im Repository eröffnen oder ergänzen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          LAUF: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          titel='Täglicher Neubau gescheitert'
+          text="Der Neubau ist gescheitert. Die letzte Fassung bleibt online, zeitgesteuerte Hinweise stimmen aber nicht mehr. Lauf: $LAUF"
+          nummer=$(gh issue list --state open --limit 100 --json number,title --jq "[.[] | select(.title == \"$titel\")][0].number // empty")
+          if [ -n "$nummer" ]; then
+            gh issue comment "$nummer" --body "$text"
+          else
+            gh issue create --title "$titel" --body "$text"
+          fi

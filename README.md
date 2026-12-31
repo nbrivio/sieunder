@@ -23,9 +23,9 @@ Alles, was sich ändert, liegt unter `inhalt/`, getrennt vom Code. Eine Änderun
 | `inhalt/betrieb.json` | Name, Adresse, Koordinaten, Kontakt, Team und Öffnungszeiten. Kopf, Fuss, Menü, Startseite, strukturierte Daten und `llms.txt` lesen hier. Unter `ferien` stehen Tage, an denen der Laden ganz zu bleibt (`von`, `bis` als JJJJ-MM-TT, beide zählen mit): Die Anzeige «Jetzt geöffnet» und die strukturierten Daten richten sich danach. Den sichtbaren Hinweis dazu setzt `inhalt/hinweis.json` |
 | `inhalt/marken.json` | Die geführten Marken. Mit `bild` (Datei unter `src/assets/bilder/marken/`) erscheint beim Überfahren des Namens ein Produktbild |
 | `inhalt/start.json`, Schlüssel `gruss` | Der handgeschriebene Gruss im Fuss. Nach einer Änderung `npm run handschrift` ausführen, sonst bricht der Bau ab |
-| `inhalt/karte.json` | Strassen rund um den Laden für die gestickte Karte, aus OpenStreetMap |
+| `inhalt/karte.json` | Strassen rund um den Laden für den Lageplan, aus OpenStreetMap |
 | `inhalt/sortiment.json` | Sortiments- und Anlassseiten (`/dessous/`, `/herren/`, `/gutscheine/` usw.) und die Übersicht `/sortiment/`. Jede Seite hat ihr eigenes `freigegeben`: Ohne Freigabe erscheint sie nur auf der Testadresse, mit dem Vermerk «Entwurf». Sitemap, `llms.txt` und Menü folgen von selbst |
-| `inhalt/ausbau.json` | Erweiterungen bestehender Seiten, je mit eigenem `freigegeben`: Markentexte (Seite Marken), Anfahrt (Über uns), Ablauf und Fragen (Brustprothesen). `anfahrt.gebiet` speist auch das Einzugsgebiet in den strukturierten Daten |
+| `inhalt/ausbau.json` | Erweiterungen bestehender Seiten, je mit eigenem `freigegeben`: Markentexte (Seite Marken), Anfahrt (Über uns), Ablauf und Fragen (Brustprothesen). |
 | `inhalt/hinweis.json` | Band für Ferien und Anlässe: `text`, `von`, `bis` (Datum als JJJJ-MM-TT), freiwillig `ziel` (interne Seite, etwa `/gutscheine/`), dann ist das Band ein Link. Ausserhalb des Zeitraums verschwindet es von selbst. Höchstens 88 Zeichen. Das Band steht fest am oberen Rand jeder Seite |
 | `inhalt/start.json` | Alle Texte der Startseite. Ein Teil zwischen Sternen wird kursiv gesetzt |
 | `inhalt/seiten.json` | Texte der Unterseiten samt Impressum und Datenschutz |

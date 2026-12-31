@@ -8,8 +8,7 @@ import { blatt } from '../inhalt/lageplan.js';
 import { pfad } from '../inhalt/pfad.js';
 
 const [bx, by] = karte.bahnhof;
-const meter = Math.round(Math.hypot(bx, by) / 50) * 50;
-const text = `Lageplan: ${betrieb.name} an der ${betrieb.strasse}, rund ${meter} Meter vom Bahnhof ${betrieb.ort}, der Marktplatz liegt gleich um die Ecke. Route planen`;
+const text = `Lageplan: ${betrieb.name} an der ${betrieb.strasse}, ${betrieb.plz} ${betrieb.ort}. Route planen`;
 const wege = (art) => karte.wege.filter((weg) => weg.art === art);
 const B = blatt;
 ---

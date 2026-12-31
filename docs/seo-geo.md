@@ -5,7 +5,7 @@ Stand: 3. Dez. 26
 ## Was heute gilt
 
 - **Google behandelt KI-Antworten wie die normale Suche.** Seit dem Leitfaden vom 15. Mai 26 steht schriftlich: AI Overviews und AI Mode greifen auf denselben Index und dieselben Rangfolgen zu wie die normale Suche. Eigene «KI-Dateien», eigenes Markup oder umgeschriebene Texte bringen dort nichts. Was zählt: eigene, nicht austauschbare Inhalte, saubere Technik, ein gepflegtes Unternehmensprofil.
-- **Die Assistenten anderer Anbieter** (etwa von Microsoft oder Perplexity) suchen mit eigenen Crawlern und stützen sich zu einem guten Teil auf den Index von Bing. Darum gehört die Seite auch in die Bing Webmaster Tools.
+- **Die Assistenten anderer Anbieter** (etwa von Microsoft oder Perplexity) suchen mit eigenen Crawlern und stützen sich zu einem guten Teil auf den Index von Bing. Bing Webmaster Tools sind trotzdem nicht gewünscht (Nicolas, 16. Dez. 26).
 - **Lokale Fragen** («Dessous Amriswil», «Brustprothesen Thurgau») beantworten alle Assistenten zuerst aus Kartendiensten und Verzeichnissen. Name, Adresse, Telefon und Öffnungszeiten müssen überall gleich lauten.
 - **FAQ-Ergebnisse** zeigt Google seit 7. Mai 26 nicht mehr an. FAQ-Markup ist erlaubt, wirkt aber nur, wenn Frage und Antwort sichtbar auf der Seite stehen.
 - **llms.txt** liest Google nicht. Andere Dienste vereinzelt. Die Datei kostet nichts und ist aus denselben Inhalten gebaut wie die Seiten, darum bleibt sie.
@@ -54,7 +54,7 @@ Reihenfolge so belassen: Die Einträge ausserhalb der Seite wirken stärker als 
    - In der Search Console «Domain-Property» für `sieunder-dessous.ch` anlegen, den TXT-Eintrag bei Hostpoint im DNS hinterlegen.
    - Nach dem Umzug die Sitemap `https://www.sieunder-dessous.ch/sitemap-index.xml` einreichen.
    - Unter «Einstellungen» prüfen, dass die Seite für die generativen KI-Funktionen zugelassen ist.
-3. **Bing Webmaster Tools** (bing.com/webmasters): Die Search Console lässt sich mit einem Klick übernehmen. Davon profitieren die Assistenten, die auf Bing aufbauen.
+3. **Bing Webmaster Tools:** nicht gewünscht (Nicolas, 16. Dez. 26).
 4. **Apple Business Connect** (businessconnect.apple.com): Eintrag für Apple Karten und Siri, gleiche Angaben.
 5. **local.ch und search.ch**: Beide führen den Laden als «Sie&Er Dessous GmbH». Prüfen, ob Öffnungszeiten (Sonntag und Montag geschlossen, Mittagspause) und Website stimmen. Diese Verzeichnisse nutzen Assistenten in der Schweiz als Quelle.
 6. **Instagram und Facebook**: Adresse, Öffnungszeiten und Website im Profil gleich lauten lassen.
@@ -84,7 +84,7 @@ Geprüft am 4. Dez. 26: Die Sitemap von Squarespace führt fünf Adressen (`/hom
    - Alte Einträge, die auf Squarespace zeigen, entfernen.
 6. **HTTPS erzwingen** in Settings, Pages, sobald GitHub das Zertifikat ausgestellt hat (Minuten bis wenige Stunden).
 7. **Prüfen:** `https://www.sieunder-dessous.ch/geschaeft`, `/brustprothesen1`, `/home`, `/cart`, `http://sieunder-dessous.ch` aufrufen, alle müssen auf der neuen Seite landen. Mail an info@ senden und empfangen.
-8. **Search Console:** Domain-Property über DNS, Sitemap `https://www.sieunder-dessous.ch/sitemap-index.xml` einreichen, die vier alten Adressen mit «URL prüfen» anstossen. Bing Webmaster Tools aus der Search Console übernehmen.
+8. **Search Console:** Domain-Property über DNS, Sitemap `https://www.sieunder-dessous.ch/sitemap-index.xml` einreichen, die vier alten Adressen mit «URL prüfen» anstossen.
 9. **Erst jetzt Squarespace kündigen.** Die Weiterleitungen bleiben mindestens ein Jahr bestehen.
 
 ## SEO-Anleitung vom 15. Dez. 26 (Search Console)
@@ -100,7 +100,7 @@ Geprüft am 4. Dez. 26: Die Sitemap von Squarespace führt fünf Adressen (`/hom
 | M7 | Brustprothesen vertiefen | Entwurf: Ablauf, Zeit und Diskretion, Marken, häufige Fragen (mit `FAQPage`), Termin oben und unten. Fachlich durch Sandra zu prüfen |
 | M8 | Messung | Entfällt (Entscheid Nicolas, 15. Dez. 26: keine Messung, nur Search Console) |
 | M9 | Hosting mit Edge-Regeln | Entfällt: Die Seite bleibt auf GitHub Pages (Entscheid Nicolas). Echte 301, eigene Kopfzeilen und längere Cache-Zeiten sind dort nicht möglich |
-| M11 | Einzugsgebiet | `areaServed` (Amriswil, Romanshorn, Arbon, Bischofszell, Weinfelden, Oberthurgau) in den strukturierten Daten. Abschnitt Anfahrt als Entwurf auf Über uns |
+| M11 | Einzugsgebiet | Entfällt seit 31. Dez. 26: keine Aufzählung von Orten (Entscheid 43). Abschnitt Anfahrt bleibt Entwurf |
 | M12 | SVG auslagern | Umgesetzt: Gruss (`/gruss-1.svg`, `/gruss-2.svg`) und Gebäude des Lageplans (`/lageplan-bauten.svg`) als Dateien. Jede Seite wiegt 16 bis 31 kB statt 120 bis 146 kB. Das Seiten-Gate lässt höchstens 40 kB zu |
 | M15 | Ladezeit in der Pipeline | Bestand schon für die Startseite, jetzt auch für eine Unterseite. Der Bau schlägt fehl bei grösstem Element über 2,5 s oder Layoutsprung über 0,1 |
-| M16 | Bing und Bild-Sitemap | Bild-Sitemap umgesetzt (Bilder des Hauptteils je Seite in `sitemap-0.xml`). Bing Webmaster Tools: Konto und Sitemap reicht Nicolas ein |
+| M16 | Bing und Bild-Sitemap | Bild-Sitemap umgesetzt (Bilder des Hauptteils je Seite in `sitemap-0.xml`). Bing Webmaster Tools: nicht gewünscht |

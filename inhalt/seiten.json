@@ -60,7 +60,7 @@
     "seitentitel": "Datenschutzerklärung",
     "beschreibung": "Datenschutzerklärung von Sie&Er Dessous: keine Cookies, kein Tracking, kein Formular. Welche Daten beim Besuch der Seite trotzdem anfallen.",
     "titel": "Datenschutz",
-    "stand": "6. Dez. 26",
+    "stand": "31. Dez. 26",
     "teile": [
       {
         "titel": "Kurz gesagt",
@@ -79,7 +79,8 @@
         "text": [
           "Die Seite wird bei GitHub Pages bereitgestellt, einem Dienst der GitHub Inc. in den USA. Wie jeder Webserver verarbeitet dieser Dienst bei jedem Aufruf technische Angaben, darunter die IP-Adresse, den Zeitpunkt und den verwendeten Browser. Das ist nötig, um die Seite auszuliefern und vor Missbrauch zu schützen. Wir selbst haben keinen Zugriff auf diese Angaben.",
           "Die Angaben können dabei in die USA gelangen. GitHub ist nach dem Swiss-U.S. Data Privacy Framework zertifiziert; die Schweiz anerkennt für zertifizierte Unternehmen einen angemessenen Schutz.",
-          "Schriften, Bilder und Skripte liegen auf derselben Adresse wie die Seite. Es werden keine Inhalte von Dritten nachgeladen."
+          "Schriften, Bilder und Skripte liegen auf derselben Adresse wie die Seite. Es werden keine Inhalte von Dritten nachgeladen.",
+          "Die Startseite merkt sich im Speicher deines Browsers, welches der zwei Startbilder du zuletzt gesehen hast. Beim nächsten Besuch zeigt sie das andere. Diese Angabe bleibt auf deinem Gerät und wird nicht übermittelt."
         ]
       },
       {
@@ -91,7 +92,7 @@
       {
         "titel": "Verweise auf andere Seiten",
         "text": [
-          "Auf der Seite stehen Verweise auf unsere Profile bei Instagram und Facebook, auf die Routenplanung von Google Maps und auf OpenStreetMap. Die gestickte Karte ist eine Zeichnung und lädt nichts von einem Kartendienst. Erst wenn du einen Verweis anklickst, gelten die Bestimmungen des jeweiligen Anbieters."
+          "Auf der Seite stehen Verweise auf unsere Profile bei Instagram und Facebook, auf die Routenplanung von Google Maps und auf OpenStreetMap. Die Karte ist eine Zeichnung und lädt nichts von einem Kartendienst. Erst wenn du einen Verweis anklickst, gelten die Bestimmungen des jeweiligen Anbieters."
         ]
       },
       {

@@ -11,7 +11,7 @@ const absaetze = z.array(z.string().min(20)).min(1);
 const schema = z.object({
   _hinweis: z.string().optional(),
   markentexte: z.object({ freigegeben: z.boolean(), titel, texte: z.record(z.string(), z.string().min(20).max(300)) }),
-  anfahrt: z.object({ freigegeben: z.boolean(), titel, text: absaetze, gebiet: z.array(z.string().min(2)).min(1), region: z.string().min(2) }),
+  anfahrt: z.object({ freigegeben: z.boolean(), titel, text: absaetze }),
   brustprothesen: z.object({
     freigegeben: z.boolean(),
     teile: z.array(z.object({ titel, text: absaetze })).min(1),
@@ -32,5 +32,3 @@ for (const name of Object.keys(daten.markentexte.texte)) {
 export const ausbau = daten;
 /** Text zu einer Marke, falls die Markentexte in diesem Bau erscheinen. */
 export const markenText = (name) => (sichtbar(daten.markentexte) ? daten.markentexte.texte[name] : undefined);
-/** Das Einzugsgebiet gilt für die strukturierten Daten immer: Es behauptet nichts, was nicht ohnehin stimmt. */
-export const einzugsgebiet = { orte: daten.anfahrt.gebiet, region: daten.anfahrt.region };
