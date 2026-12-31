@@ -11,7 +11,7 @@ import { betrieb, telefonZiel, telefonAnzeige } from '../../inhalt/betrieb.js';
 import { geschenke as g, geschenkeSichtbar } from '../../inhalt/geschenke.js';
 import { entwurf } from '../../inhalt/sichtbar.js';
 import { sortiment, zielVon } from '../../inhalt/sortiment.js';
-import { pfad } from '../../inhalt/pfad.js';
+import { pfad } from '../../../kern/pfad.js';
 
 export function getStaticPaths() {
   return geschenkeSichtbar ? [{ params: { rest: undefined } }] : [];

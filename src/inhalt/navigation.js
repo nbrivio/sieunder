@@ -1,4 +1,4 @@
-import { pfad } from './pfad.js';
+import { pfad } from '../../kern/pfad.js';
 import { uebersichtSichtbar } from './sortiment.js';
 
 // Die Seiten im Kopf und im Menü. «bild» ist das Motiv, auf das die Menükarte beim Überfahren des Namens überblendet;

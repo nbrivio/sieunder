@@ -1,7 +1,5 @@
-/** Heutiges Datum in der Schweiz als JJJJ-MM-TT. */
-export function heute() {
-  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Zurich' }).format(new Date());
-}
+// Das heutige Datum in der Schweiz kommt aus dem Kern, damit Band und Öffnungszeiten denselben Tag meinen.
+export { heute } from '../../kern/hinweis.js';
 
 /** «2026-12-24» wird «24. Dezember 2026». */
 export function datumLesbar(tag) {

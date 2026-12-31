@@ -1,14 +1,13 @@
 ---
-import { gueltigerHinweis, hinweisZiel } from '../inhalt/hinweis.js';
-import { pfad } from '../inhalt/pfad.js';
-const text = gueltigerHinweis();
-const ziel = hinweisZiel();
+import { gueltigerHinweis } from '../../kern/hinweis.js';
+import { pfad } from '../../kern/pfad.js';
+const hinweis = gueltigerHinweis();
 ---
 
 {
-  text && (
+  hinweis && (
     <aside class="band" aria-label="Aktueller Hinweis">
-      <p>{ziel ? <a href={pfad(ziel)}>{text}</a> : text}</p>
+      <p data-hinweis>{hinweis.ziel ? <a href={pfad(hinweis.ziel)}>{hinweis.text}</a> : hinweis.text}</p>
     </aside>
   )
 }

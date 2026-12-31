@@ -6,7 +6,7 @@
 import { getImage } from 'astro:assets';
 import Handschrift from './Handschrift.astro';
 import { betrieb, route, telefonZiel, telefonAnzeige, zeitenMinuten } from '../inhalt/betrieb.js';
-import { pfad } from '../inhalt/pfad.js';
+import { pfad } from '../../kern/pfad.js';
 import { seiten } from '../inhalt/navigation.js';
 
 const dateien = import.meta.glob('../assets/bilder/*.jpg', { eager: true });

@@ -6,7 +6,7 @@ import { ausbau, markenText } from '../inhalt/ausbau.js';
 import { sichtbar } from '../inhalt/sichtbar.js';
 import { start } from '../inhalt/start.js';
 import { seiten } from '../inhalt/seiten.js';
-import { pfad } from '../inhalt/pfad.js';
+import { pfad } from '../../kern/pfad.js';
 import { geschenke, geschenkeSichtbar } from '../inhalt/geschenke.js';
 import { sortiment, sortimente, zielVon, uebersichtSichtbar, markenFuer } from '../inhalt/sortiment.js';
 
