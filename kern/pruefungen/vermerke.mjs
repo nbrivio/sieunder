@@ -13,7 +13,7 @@ const muster = new RegExp(woerter.join('|'), 'i');
 const kennungen = new RegExp(`(?<![\\w-])(?:${assistenten.map((n) => n.replaceAll('-', '\\-')).join('|')})(?![\\w-])`, 'g');
 // GitHub hängt diese Zeile beim Zusammenführen von Paket-Updates an. Erlaubt ist nur genau sie, als ganze Zeile.
 const erlaubt = `C${lesbar('b-nhguberq-ol')}: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>`;
-const binaer = /\.(woff2|webp|avif|png|jpe?g|ico)$/;
+const binaer = /\.(woff2|webp|avif|png|jpe?g|ico|mp4)$/;
 
 const b = bericht('Werkzeug-Vermerke');
 const git = (...argumente) => execFileSync('git', argumente, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
@@ -38,7 +38,9 @@ for (const datei of [...verfolgt, ...gebaut]) {
 }
 
 try {
-  for (const zeile of git('log', '--format=%h %an <%ae> %cn %B').split('\n')) {
+  for (const roh of git('log', '--format=%h %an <%ae> %cn %B').split('\n')) {
+    // GitHub schreibt beim Zusammenführen den Namen des Branchs in den Commit. Der ist kein Vermerk, alles andere in der Zeile wird geprüft.
+    const zeile = roh.replace(/Merge pull request #\d+ from [\w.\/-]+$/, '');
     if (zeile === erlaubt) continue;
     if (muster.test(zeile)) b.melde('Commit', zeile.slice(0, 60));
   }
