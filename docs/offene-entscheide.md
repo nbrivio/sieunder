@@ -4,11 +4,10 @@
 |---|---|---|---|
 | 3 | Umfang: Seite je Marke mit eigenem Text? | Ja, für die sechs bis acht wichtigsten zuerst | Nicolas |
 | 5 | Brustprothesen: Welche Inhalte öffentlich (Ablauf, Kostenübernahme, Montagstermine)? | Eigene ruhige Seite, fachlich gegenlesen | Inhaberin |
-| 6 | Nutzungsrechte Herstellerbilder: welche Marken, welche Kanäle, welche Laufzeit? | Bei zwei bis drei Marken zuerst klären | Inhaberin |
 | 8 | Sprachen: nur Deutsch? | Ja | Nicolas |
 | 9 | Domain: bei `sieunder-dessous.ch` bleiben? | Bleiben | Nicolas |
 | 11 | Messung ohne vorgeschalteten Dienst: nur Suchkonsole? | Vor dem Umzug nochmals entscheiden | Nicolas |
-| 12 | Vorhandene Herstellerbilder stammen teils von 2018. Dürfen ältere Saisons gezeigt werden, und sind die Linien noch im Laden? | Dauerlinien ja, ausgelaufene Saisonfarben nur als Stimmungsbild ohne Produktnennung | Inhaberin |
+| 12 | Die Rechte sind geklärt (Entscheid 49). Vorhandene Herstellerbilder stammen teils von 2018: Sind die gezeigten Linien noch im Laden? | Dauerlinien ja, ausgelaufene Saisonfarben nur als Stimmungsbild ohne Produktnennung | Inhaberin |
 | 13 | Gibt es eigene Aufnahmen von Laden, Team und Beratung in guter Qualität, neuer als 2013? | Sonst ein halber Tag Shooting | Nicolas |
 | 19 | Porträt von Sandra und Denise fehlt. | Bild in den Ordner `Bilder/` legen | Nicolas |
 | 20 | Ladenbilder sind von 2013 und klein (1500 Pixel). | Neue Aufnahmen | Nicolas |
