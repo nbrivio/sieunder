@@ -32,6 +32,6 @@
 /* Auf schmalen Handys braucht derselbe Hinweis drei Zeilen. */
 @media (max-width: 480px) {
   :root:has(.band) {
-    --band-h: 3.9rem;
+    --band-h: 4.75rem;
   }
 }

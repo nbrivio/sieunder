@@ -15,20 +15,38 @@
   inset: 0;
   overflow: hidden;
   background: var(--se-espresso);
+  container-type: size;
+  /* Wie weit die Karte am Schluss einrückt, je Seite: oben und unten, links und rechts. */
+  --ein-y: 0.17;
+  --ein-x: 0.28;
+}
+/* Das Bild zieht sich nur über clip-path und scale zusammen. Ändert sich dabei die Grösse eines Elements,
+   zählt der Browser das als Layoutsprung (CLS). Das Bild liegt darum immer in voller Grösse da und füllt die Fläche
+   wie object-fit: cover. --bx und --by stellen den Ausschnitt ein, wie object-position. */
+.a-schwenk {
+  position: absolute;
+  inset: 0;
 }
 .a-karte img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* Die Frau sitzt rechts der Mitte. So bleibt sie im Bild, wenn es zur Karte wird und auf dem Handy schmal steht. */
-  object-position: 66% 22%;
+  --bx: 0.66;
+  --by: 0.22;
+  position: absolute;
+  left: calc(var(--bx) * 100%);
+  top: calc(var(--by) * 100%);
+  width: max(100cqw, 100cqh * 1966 / 1311);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1966 / 1311;
+  translate: calc(var(--bx) * -100%) calc(var(--by) * -100%);
+  transform-origin: calc(var(--bx) * 100%) calc(var(--by) * 100%);
 }
 /* Das zweite Bild: Die Frau steht etwas rechts der Mitte. Gezeigt wird es nur, wenn das Skript im Kopf es wählt. */
 .a-bild-2 {
   display: none;
 }
 .a-karte .a-bild-2 {
-  object-position: 58% 20%;
+  --bx: 0.58;
+  --by: 0.2;
 }
 [data-kopf='1'] .a-bild-1 {
   display: none;
@@ -143,10 +161,25 @@ h1 {
   overflow: hidden;
 }
 .bewegt .a-karte {
-  inset: calc(var(--p) * 17%) calc(var(--p) * 28%);
-  border-radius: calc(var(--p) * 30px);
+  /* Anteil, der von Breite und Höhe übrig bleibt. */
+  --rest-x: calc(1 - 2 * var(--ein-x) * var(--p));
+  --rest-y: calc(1 - 2 * var(--ein-y) * var(--p));
+  clip-path: inset(calc(var(--p) * var(--ein-y) * 100%) calc(var(--p) * var(--ein-x) * 100%) round calc(var(--p) * 30px));
 }
+.bewegt .a-karte::after {
+  scale: var(--rest-x) var(--rest-y);
+}
+.bewegt .a-marke {
+  translate: calc(var(--p) * var(--ein-x) * -100cqw) calc(var(--p) * var(--ein-y) * -100cqh);
+}
+/* --deckt-x und --deckt-y kommen aus bewegung.js: Anteil der Bildbreite und Bildhöhe, den die Fläche zeigt.
+   Der grössere Wert hält die Karte immer ganz gefüllt. */
 .bewegt .a-karte img {
+  translate: calc(var(--bx) * -100% + (1 - 2 * var(--bx)) * var(--p) * var(--ein-x) * 100cqw)
+    calc(var(--by) * -100% + (1 - 2 * var(--by)) * var(--p) * var(--ein-y) * 100cqh);
+  scale: max(var(--deckt-x, 1) * var(--rest-x), var(--deckt-y, 1) * var(--rest-y));
+}
+.bewegt .a-schwenk {
   /* Einmal heranziehen, dann stehen bleiben: Bewegung ohne Ende müsste sich anhalten lassen (WCAG 2.2.2). */
   animation: drift 4.8s cubic-bezier(0.2, 0.6, 0.2, 1) both;
 }
@@ -155,7 +188,7 @@ h1 {
     transform: scale(1.04);
   }
   to {
-    transform: scale(1.13) translate(-1.6%, -1.2%);
+    transform: scale(1.13) translate(calc(var(--rest-x) * -1.6%), calc(var(--rest-y) * -1.2%));
   }
 }
 .bewegt .a-text {
@@ -189,6 +222,19 @@ h1 {
 }
 .bewegt .a-paar span:last-child {
   transform: translateX(calc((1 - var(--p)) * -10vw));
+}
+
+/* Am Telefon bricht der Satz zu den Öffnungszeiten in zwei ausgewogene Zeilen um, der Punkt steht direkt vor dem ersten Wort. */
+@media (max-width: 480px) {
+  .a-text .status {
+    display: block;
+    text-wrap: balance;
+  }
+  .a-text .status i {
+    display: inline-block;
+    margin-right: 12px;
+    vertical-align: -1px;
+  }
 }
 
 /* Flache Schirme: starker Zoom oder ein quer gehaltenes Telefon. Der Text hätte hier keinen Platz unter dem Kopf.
@@ -235,6 +281,10 @@ h1 {
     opacity 0.7s,
     filter 0.7s,
     transform 0.7s;
+}
+/* Ein Komma nach einem kursiven Wort gehört zum Wort, bleibt aber gerade. */
+.wort .zeichen {
+  font-style: normal;
 }
 .wort.aus {
   opacity: 0.08;
@@ -647,12 +697,14 @@ h2.gross {
   .bewegt .auftakt {
     height: 190svh;
   }
-  .bewegt .a-karte {
-    inset: calc(var(--p) * 26%) calc(var(--p) * 9%);
+  .a-karte {
+    --ein-y: 0.26;
+    --ein-x: 0.09;
   }
   /* Hochkant zeigt der Schirm nur einen schmalen Streifen des Querformats: Er liegt auf Gesicht und Spitze. */
   .a-karte img {
-    object-position: 60% 50%;
+    --bx: 0.6;
+    --by: 0.5;
   }
   .a-text {
     gap: 14px;
