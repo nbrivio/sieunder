@@ -36,7 +36,8 @@ for (const status of document.querySelectorAll('[data-zeiten]')) {
     const l = lage(zeiten);
     if (!l) return;
     status.classList.toggle('offen', l.offen);
-    status.querySelector('span').textContent = l.text;
+    // Zahl und «Uhr» bleiben zusammen, damit «Uhr» nie allein auf der zweiten Zeile steht.
+    status.querySelector('span').textContent = l.text.replace(/ Uhr$/, '\u00a0Uhr');
   };
   setzen();
   setInterval(setzen, 60000);
@@ -62,14 +63,24 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   // Sätze in Worte teilen. Ohne Skript steht der Satz einfach da.
   const saetze = [...document.querySelectorAll('[data-worte]')].map((el) => {
     const worte = [];
+    let davor = '';
     const teile = (knoten) => {
       for (const kind of [...knoten.childNodes]) {
         if (kind.nodeType === Node.ELEMENT_NODE) teile(kind);
         if (kind.nodeType !== Node.TEXT_NODE) continue;
         const stueck = document.createDocumentFragment();
-        for (const t of kind.textContent.split(/(\s+)/)) {
+        const text = kind.textContent;
+        for (const t of text.split(/(\s+)/)) {
           if (!t.trim()) {
             stueck.append(t);
+            continue;
+          }
+          // Folgt ein Satzzeichen direkt auf ein betontes Wort, bleibt es an ihm hängen und rutscht nie allein auf die nächste Zeile.
+          if (/^[,.;:!?»]+$/.test(t) && !stueck.childNodes.length && worte.length && !/\s$/.test(davor)) {
+            const zeichen = document.createElement('span');
+            zeichen.className = 'zeichen';
+            zeichen.textContent = t;
+            worte.at(-1).append(zeichen);
             continue;
           }
           const wort = document.createElement('span');
@@ -78,6 +89,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
           stueck.append(wort);
           worte.push(wort);
         }
+        davor = text;
         kind.replaceWith(stueck);
       }
     };
@@ -178,6 +190,17 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const sichten = [...document.querySelectorAll('[data-sicht]')];
   let wartet = false;
 
+  // Wie viel vom Startbild die Fläche zeigt. Daraus rechnet seite.css, wie klein das Bild in der Karte werden darf.
+  const startbilder = [...document.querySelectorAll('.a-bild')];
+  const ausschnitt = () => {
+    for (const bild of startbilder) {
+      if (!bild.offsetWidth) continue;
+      const flaeche = bild.parentElement;
+      bild.style.setProperty('--deckt-x', (flaeche.offsetWidth / bild.offsetWidth).toFixed(4));
+      bild.style.setProperty('--deckt-y', (flaeche.offsetHeight / bild.offsetHeight).toFixed(4));
+    }
+  };
+
   const messen = () => {
     wartet = false;
     const h = innerHeight;
@@ -203,6 +226,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     requestAnimationFrame(messen);
   };
   addEventListener('scroll', anstossen, { passive: true });
-  addEventListener('resize', anstossen);
+  addEventListener('resize', () => {
+    ausschnitt();
+    anstossen();
+  });
+  ausschnitt();
   messen();
 }
